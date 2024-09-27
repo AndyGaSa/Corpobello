@@ -4,7 +4,7 @@ import { sign } from 'jsonwebtoken';
 import User from '../../models/userModel';
 import handleError from '../../utils/handleError';
 
-export async function createNewUser(req, res) {
+async function createNewUser(req, res) {
   const { email } = req.body;
   let newUser;
   try {
@@ -30,7 +30,7 @@ export async function createNewUser(req, res) {
   }
 }
 
-export async function login(req, res) {
+async function login(req, res) {
   if (req.body.password !== undefined) {
     try {
       const { email } = req.body;
@@ -67,11 +67,12 @@ export async function login(req, res) {
             ]);
             res.status(200);
             return res.json({ name: foundUser.name, authToken: jwt });
+          } else {
+            res.status(401);
+            return res.json({
+              message: 'Algo ha ido mal! Revisa tu usuario y contraseña...',
+            });
           }
-          res.status(401);
-          return res.json({
-            message: 'Algo ha ido mal! Revisa tu usuario y contraseña...',
-          });
         }
       );
       return true;
@@ -96,7 +97,7 @@ export async function login(req, res) {
   }
 }
 
-export async function updateUser(req, res) {
+async function updateUser(req, res) {
   try {
     const { email } = req.body;
     const dataToUpdate = req.body;
@@ -128,7 +129,7 @@ export async function updateUser(req, res) {
   }
 }
 
-export function logout(req, res) {
+function logout(req, res) {
   res.setHeader('Set-Cookie', [
     cookie.serialize('email', '', {
       httpOnly: true,
@@ -148,3 +149,10 @@ export function logout(req, res) {
   res.statusCode = 200;
   res.json({ success: true });
 }
+
+module.exports = {
+  createNewUser,
+  login,
+  updateUser,
+  logout,
+};
