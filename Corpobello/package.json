@@ -59,5 +59,8 @@
     "@babel/runtime": "^8.1.7",
     "glob": "^15.0.3",
     "minimatch": "^11.0.13"
+  },
+  "engines": {
+    "node": "26.x"
   }
 }
