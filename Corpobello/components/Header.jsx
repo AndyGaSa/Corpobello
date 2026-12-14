@@ -35,43 +35,21 @@ export default function Header({ username }) {
   let userButton;
   if (username && username === 'undefined') {
     userButtonMobile = (
-      <Link href="/login">
-        <div className="mobile-menu__item">
-          <a
-            href="replace"
-            className={allValues.login ? allValues.login : 'notActual anchor'}
-          >
-            INICIAR SESIÓN
-          </a>
-        </div>
-      </Link>
+      <div className="mobile-menu__item"><Link href="/login" className={allValues.login ? allValues.login : 'notActual anchor'}>INICIAR SESIÓN</Link></div>
     );
     userButton = (
-      <Link href="/login">
-        <a href="replace" className={`anchor ${allValues.login}`}>
+      <Link href="/login" className={`anchor ${allValues.login}`}>
           INICIAR SESIÓN
-        </a>
-      </Link>
+        </Link>
     );
   } else {
     userButtonMobile = (
-      <Link href="/profile">
-        <div className="mobile-menu__item">
-          <a
-            href="replace"
-            className={allValues.login ? allValues.login : 'notActual anchor'}
-          >
-            {username?.toUpperCase()}
-          </a>
-        </div>
-      </Link>
+      <div className="mobile-menu__item"><Link href="/profile" className={allValues.login ? allValues.login : 'notActual anchor'}>{username?.toUpperCase()}</Link></div>
     );
     userButton = (
-      <Link href="/profile">
-        <a href="replace" className={`anchor ${allValues.login}`}>
+      <Link href="/profile" className={`anchor ${allValues.login}`}>
           {username?.toUpperCase()}
-        </a>
-      </Link>
+        </Link>
     );
   }
   return (
@@ -80,31 +58,21 @@ export default function Header({ username }) {
         <Link href="/">
           <Image src={bigLogoCb} className="logo" alt="Logo" />
         </Link>
-        <Link href="/">
-          <a href="replace" className={`anchor ${allValues.home}`}>
+        <Link href="/" className={`anchor ${allValues.home}`}>
             INICIO
-          </a>
-        </Link>
-        <Link href="/services">
-          <a href="replace" className={`anchor ${allValues.services}`}>
+          </Link>
+        <Link href="/services" className={`anchor ${allValues.services}`}>
             SERVICIOS
-          </a>
-        </Link>
-        <Link href="/reserves">
-          <a href="replace" className={`anchor ${allValues.reserves}`}>
+          </Link>
+        <Link href="/reserves" className={`anchor ${allValues.reserves}`}>
             RESERVA
-          </a>
-        </Link>
-        <Link href="/events">
-          <a href="replace" className={`anchor ${allValues.events}`}>
+          </Link>
+        <Link href="/events" className={`anchor ${allValues.events}`}>
             EVENTOS
-          </a>
-        </Link>
-        <Link href="/contact">
-          <a href="replace" className={`anchor ${allValues.contact}`}>
+          </Link>
+        <Link href="/contact" className={`anchor ${allValues.contact}`}>
             CONTACTO
-          </a>
-        </Link>
+          </Link>
         {userButton}
       </nav>
       <nav className={homeOrNotMobile}>
@@ -125,66 +93,21 @@ export default function Header({ username }) {
         </label>
         <div className="mobile-menu__container">
           <div className="mobile-menu__list">
-            <Link href="/">
-              <div className="mobile-menu__item">
-                <a
-                  href="replace"
-                  className={
+            <div className="mobile-menu__item"><Link href="/" className={
                     allValues.home ? allValues.home : 'notActual anchor'
-                  }
-                >
-                  INICIO
-                </a>
-              </div>
-            </Link>
-            <Link href="/services">
-              <div className="mobile-menu__item">
-                <a
-                  href="replace"
-                  className={
+                  }>INICIO</Link></div>
+            <div className="mobile-menu__item"><Link href="/services" className={
                     allValues.services ? allValues.services : 'notActual anchor'
-                  }
-                >
-                  SERVICIOS
-                </a>
-              </div>
-            </Link>
-            <Link href="/reserves">
-              <div className="mobile-menu__item">
-                <a
-                  href="replace"
-                  className={
+                  }>SERVICIOS</Link></div>
+            <div className="mobile-menu__item"><Link href="/reserves" className={
                     allValues.reserves ? allValues.reserves : 'notActual anchor'
-                  }
-                >
-                  RESERVA
-                </a>
-              </div>
-            </Link>
-            <Link href="/events">
-              <div className="mobile-menu__item">
-                <a
-                  href="replace"
-                  className={
+                  }>RESERVA</Link></div>
+            <div className="mobile-menu__item"><Link href="/events" className={
                     allValues.events ? allValues.events : 'notActual anchor'
-                  }
-                >
-                  EVENTOS
-                </a>
-              </div>
-            </Link>
-            <Link href="/contact">
-              <div className="mobile-menu__item">
-                <a
-                  href="replace"
-                  className={
+                  }>EVENTOS</Link></div>
+            <div className="mobile-menu__item"><Link href="/contact" className={
                     allValues.contact ? allValues.contact : 'notActual anchor'
-                  }
-                >
-                  CONTACTO
-                </a>
-              </div>
-            </Link>
+                  }>CONTACTO</Link></div>
             {userButtonMobile}
           </div>
         </div>

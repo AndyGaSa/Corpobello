@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Notiflix from 'notiflix';
 import axios from 'axios';
-import { TextField, Button } from '@material-ui/core';
+import { TextField, Button } from '@mui/material';
 import Head from 'next/head';
 import Header from '../components/Header';
 import styles from '../styles/Login.module.css';

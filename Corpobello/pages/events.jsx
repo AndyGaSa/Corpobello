@@ -49,9 +49,7 @@ export default function Events({ username, events }) {
                   <h3>{event.title.toUpperCase()}</h3>
                   <h4>{event.date}</h4>
                   <p>{event.description}</p>
-                  <Link href="/events">
-                    <a href="replace"> CUENTAME MAS</a>
-                  </Link>
+                  <Link href="/events"> CUENTAME MAS</Link>
                 </div>
               </li>
             ))}

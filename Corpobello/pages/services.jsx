@@ -50,9 +50,7 @@ export default function Services({ username }) {
                   Nuestros masajistas te brindan una experiencia relajante y
                   rejuvenecedora. ¡Descubre el bienestar en Corpobello!
                 </p>
-                <Link href="/services">
-                  <a href="replace"> CUENTAME MAS</a>
-                </Link>
+                <Link href="/services"> CUENTAME MAS</Link>
               </div>
             </li>
             <li className={stylesHome.serviceCardTwo}>
@@ -64,9 +62,7 @@ export default function Services({ username }) {
                   estilistas realza tu estilo único con cortes y peinados
                   personalizados.
                 </p>
-                <Link href="/services">
-                  <a href="replace"> CUENTAME MAS</a>
-                </Link>
+                <Link href="/services"> CUENTAME MAS</Link>
               </div>
             </li>
             <li className={stylesHome.serviceCardThree}>
@@ -78,9 +74,7 @@ export default function Services({ username }) {
                   tratamientos de bienestar indulgentes y cuidadosamente
                   diseñados.
                 </p>
-                <Link href="/services">
-                  <a href="replace"> CUENTAME MAS</a>
-                </Link>
+                <Link href="/services"> CUENTAME MAS</Link>
               </div>
             </li>
           </ul>

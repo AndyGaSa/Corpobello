@@ -3,7 +3,7 @@ import Head from 'next/head';
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import axios from 'axios';
-import { TextField, Button } from '@material-ui/core';
+import { TextField, Button } from '@mui/material';
 import Header from '../components/Header';
 import styles from '../styles/Signup.module.css';
 

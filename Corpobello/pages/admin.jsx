@@ -82,15 +82,7 @@ export default function Admin({ username, reserves, events }) {
                   <h4>Dia: {reserve.date.day}</h4>
                   <h4>Hora: {reserve.date.hour}</h4>
                   <p>Personal : {reserve.personal}</p>
-                  <Link href="/admin">
-                    <a
-                      href="replace"
-                      onClick={() => deleteReserve(reserve._id)}
-                    >
-                      {' '}
-                      ELIMINAR RESERVA
-                    </a>
-                  </Link>
+                  <Link href="/admin" onClick={() => deleteReserve(reserve._id)}>ELIMINAR RESERVA</Link>
                 </div>
               </li>
             ))}
@@ -104,12 +96,7 @@ export default function Admin({ username, reserves, events }) {
                   <h3>{event.title.toUpperCase()}</h3>
                   <h4>{event.date}</h4>
                   <p>{event.description}</p>
-                  <Link href="/admin">
-                    <a href="replace" onClick={() => deleteEvent(event._id)}>
-                      {' '}
-                      ELIMINAR EVENTO
-                    </a>
-                  </Link>
+                  <Link href="/admin" onClick={() => deleteEvent(event._id)}>ELIMINAR EVENTO</Link>
                 </div>
               </li>
             ))}

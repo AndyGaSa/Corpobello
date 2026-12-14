@@ -1,5 +1,9 @@
 import bcrypt from 'bcrypt';
-import cookie from 'cookie';
+import { stringifySetCookie } from 'cookie';
+
+// cookie v2 removed serialize(name, value, options).
+const serializeCookie = (name, value, options) =>
+  stringifySetCookie({ name, value, ...options });
 import { sign } from 'jsonwebtoken';
 import User from '../../models/userModel';
 import handleError from '../../utils/handleError';
@@ -50,14 +54,14 @@ async function login(req, res) {
               expiresIn: '8h',
             });
             res.setHeader('Set-Cookie', [
-              cookie.serialize('email', foundUser.email, {
+              serializeCookie('email', foundUser.email, {
                 httpOnly: true,
                 secure: process.env.NODE_ENV !== 'development',
                 maxAge: 60 * 60 * 60,
                 sameSite: 'strict',
                 path: '/',
               }),
-              cookie.serialize('username', foundUser.name, {
+              serializeCookie('username', foundUser.name, {
                 httpOnly: true,
                 secure: process.env.NODE_ENV !== 'development',
                 maxAge: 60 * 60 * 60,
@@ -107,14 +111,14 @@ async function updateUser(req, res) {
       new: true,
     });
     res.setHeader('Set-Cookie', [
-      cookie.serialize('email', updatedUser.email, {
+      serializeCookie('email', updatedUser.email, {
         httpOnly: true,
         secure: process.env.NODE_ENV !== 'development',
         maxAge: 60 * 60 * 60,
         sameSite: 'strict',
         path: '/',
       }),
-      cookie.serialize('username', updatedUser.name, {
+      serializeCookie('username', updatedUser.name, {
         httpOnly: true,
         secure: process.env.NODE_ENV !== 'development',
         maxAge: 60 * 60 * 60,
@@ -131,14 +135,14 @@ async function updateUser(req, res) {
 
 function logout(req, res) {
   res.setHeader('Set-Cookie', [
-    cookie.serialize('email', '', {
+    serializeCookie('email', '', {
       httpOnly: true,
       secure: process.env.NODE_ENV !== 'development',
       expires: new Date(0),
       sameSite: 'strict',
       path: '/',
     }),
-    cookie.serialize('username', '', {
+    serializeCookie('username', '', {
       httpOnly: true,
       secure: process.env.NODE_ENV !== 'development',
       expires: new Date(0),
@@ -150,9 +154,4 @@ function logout(req, res) {
   res.json({ success: true });
 }
 
-module.exports = {
-  createNewUser,
-  login,
-  updateUser,
-  logout,
-};
+export { createNewUser, login, updateUser, logout };

@@ -1,6 +1,6 @@
 /* eslint-disable no-underscore-dangle */
 import { PropTypes } from 'prop-types';
-import Modal from '@material-ui/core/Modal';
+import { Modal } from '@mui/material';
 import React, { useState, useEffect } from 'react';
 import Notiflix from 'notiflix';
 import { useRouter } from 'next/router';
@@ -19,8 +19,8 @@ import {
   Button,
   Avatar,
   IconButton,
-} from '@material-ui/core';
-import EditIcon from '@material-ui/icons/Edit';
+} from '@mui/material';
+import EditIcon from '@mui/icons-material/Edit';
 import styles from '../styles/UserForm.module.css';
 import stylesHome from '../styles/Home.module.css';
 import stylesEvents from '../styles/Events.module.css';
@@ -303,15 +303,7 @@ export default function UserForm({ user, reserves }) {
                     <h4>Dia: {reserve.date.day}</h4>
                     <h4>Hora: {reserve.date.hour}</h4>
                     <p>Personal : {reserve.personal}</p>
-                    <Link href="/admin">
-                      <a
-                        href="replace"
-                        onClick={() => deleteReserve(reserve._id)}
-                      >
-                        {' '}
-                        ELIMINAR RESERVA
-                      </a>
-                    </Link>
+                    <Link href="/admin" onClick={() => deleteReserve(reserve._id)}>ELIMINAR RESERVA</Link>
                   </div>
                 </li>
               ))}

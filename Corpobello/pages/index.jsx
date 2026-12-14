@@ -58,19 +58,13 @@ export default function Home({ events, username, prices }) {
               ofrecerte una experiencia única y personalizada para que te
               sientas como la estrella que eres.
             </p>
-            <Link href="/reserves">
-              <a href="replace">RESERVA YA</a>
-            </Link>
+            <Link href="/reserves">RESERVA YA</Link>
             <div className={styles.arrowbounce}>
-              <Link href="#services">
-                <a href="replace">
-                  <Image
+              <Link href="#services"><Image
                     src={downArrow}
                     className={styles.arrowDown}
                     alt="Arrow Down"
-                  />
-                </a>
-              </Link>
+                  /></Link>
             </div>
           </div>
         </section>
@@ -87,9 +81,7 @@ export default function Home({ events, username, prices }) {
                   Nuestros masajistas te brindan una experiencia relajante y
                   rejuvenecedora. ¡Descubre el bienestar en Corpobello!
                 </p>
-                <Link href="/services">
-                  <a href="replace"> CUENTAME MAS</a>
-                </Link>
+                <Link href="/services"> CUENTAME MAS</Link>
               </div>
             </li>
             <li className={styles.serviceCardTwo}>
@@ -101,9 +93,7 @@ export default function Home({ events, username, prices }) {
                   estilistas realza tu estilo único con cortes y peinados
                   personalizados.
                 </p>
-                <Link href="/services">
-                  <a href="replace"> CUENTAME MAS</a>
-                </Link>
+                <Link href="/services"> CUENTAME MAS</Link>
               </div>
             </li>
             <li className={styles.serviceCardThree}>
@@ -115,9 +105,7 @@ export default function Home({ events, username, prices }) {
                   tratamientos de bienestar indulgentes y cuidadosamente
                   diseñados.
                 </p>
-                <Link href="/services">
-                  <a href="replace"> CUENTAME MAS</a>
-                </Link>
+                <Link href="/services"> CUENTAME MAS</Link>
               </div>
             </li>
           </ul>
@@ -138,9 +126,7 @@ export default function Home({ events, username, prices }) {
                   <h3>{event.title.toUpperCase()}</h3>
                   <h4>{event.date}</h4>
                   <p>{event.description}</p>
-                  <Link href="/events">
-                    <a href="replace"> CUENTAME MAS</a>
-                  </Link>
+                  <Link href="/events"> CUENTAME MAS</Link>
                 </div>
               </li>
             ))}
@@ -170,7 +156,7 @@ export default function Home({ events, username, prices }) {
                     src={Peluquera}
                     className={styles.employeesAvatar}
                     alt="Peluqueria"
-                    layout="fill"
+                    fill
                   />
                 </div>
                 <div>
@@ -190,7 +176,7 @@ export default function Home({ events, username, prices }) {
                     src={Masajista}
                     className={styles.employeesAvatar}
                     alt="Peluqueria"
-                    layout="fill"
+                    fill
                   />
                 </div>
                 <div>
