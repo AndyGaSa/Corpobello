@@ -64,6 +64,8 @@ export default function Home({ events, username, prices }) {
               <Link href="#services"><Image
                     src={downArrow}
                     className={styles.arrowDown}
+                    width={40}
+                    height={40}
                     alt="Arrow Down"
                   /></Link>
             </div>

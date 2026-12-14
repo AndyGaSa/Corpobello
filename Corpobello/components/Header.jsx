@@ -79,8 +79,8 @@ export default function Header({ username }) {
         <Image
           src={bigLogoCb}
           className="logo"
-          height={65}
-          width={700}
+          height={36}
+          width={400}
           alt="Logo"
         />
         <input

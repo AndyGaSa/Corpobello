@@ -325,3 +325,28 @@ input::-webkit-inner-spin-button {
 input[type='number'] {
   -moz-appearance: textfield;
 }
+
+/* --- Mobile visual refactor (2026-12-14) --- */
+html, body { overflow-x: clip; max-width: 100%; }
+img:not([data-nimg='fill']) { max-width: 100%; height: auto; }
+header { position: sticky; top: 0; z-index: 9999; }
+header > .bigHeader { position: relative; height: clamp(64px, 13vh, 96px); }
+header > .bigHeaderPink { height: clamp(64px, 13vh, 96px); }
+header .logo { width: auto; height: clamp(28px, 5vh, 44px); max-width: 38vw; object-fit: contain; }
+@media (max-width: 1350px) {
+  header > .bigHeader, header > .bigHeaderPink { display: none; }
+  .mobile-menu, .mobile-menuPink {
+    position: relative; height: 64px; padding: 0 16px;
+    justify-content: space-between; background: rgba(90, 89, 88, 0.97);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+  .mobile-menuPink { background: #e79aa0; }
+  .mobile-menu .logo, .mobile-menuPink .logo { height: 34px; max-width: 62vw; }
+  .mobile-menu__btn { width: 48px; height: 48px; flex: 0 0 48px; }
+  .mobile-menu__container { top: 64px; }
+  .mobile-menu__checkbox:checked ~ .mobile-menu__container { height: calc(100dvh - 64px); }
+  .mobile-menu__item { width: 100%; }
+  .mobile-menu__item a { min-height: 52px; }
+  .actualPage, .notActual { font-size: 22px; width: min(78vw, 340px); }
+}
+@media (max-width: 1350px) { .mobile-menu__icon { width: 26px; } }

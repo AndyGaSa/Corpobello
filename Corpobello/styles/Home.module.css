@@ -304,3 +304,16 @@
     font-size: 38px;
   }
 }
+/* --- Mobile visual refactor (2026-12-14) --- */
+.landingBg { margin-top: calc(-1 * clamp(64px, 13vh, 96px)); }
+.landingSection { min-height: 100dvh; height: auto; padding: 120px 20px 48px; box-sizing: border-box; }
+.arrowbounce { width: 48px; margin: 4px auto 0; }
+.arrowbounce > a { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; }
+.arrowDown { width: 40px !important; height: 40px !important; }
+.servicesCards > li > div { max-width: calc(100vw - 48px); box-sizing: border-box; }
+@media (max-width: 1350px) { .landingBg { margin-top: -64px; } }
+@media (max-width: 480px) {
+  .landingSection { padding: 104px 18px 40px; }
+  .landingSection > p { font-size: 15px; line-height: 1.55; letter-spacing: 0.08em; }
+  .servicesCards > li, .employeesCard > li { margin: 12px 0; }
+}
