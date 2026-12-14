@@ -1,5 +1,5 @@
 import React from 'react';
-import Stripe from 'stripe';
+import { getPrices } from '../lib/demoData';
 import { PropTypes } from 'prop-types';
 import Head from 'next/head';
 import Reserves from '../components/Reserves';
@@ -35,17 +35,7 @@ export default function ReservesPage({ username, prices }) {
 }
 
 export async function getServerSideProps({ req }) {
-  const stripe = new Stripe(process.env.NEXT_PUBLIC_STRIPE_RESTRICTED_KEY, {
-    apiVersion: '2020-08-27',
-  });
-  const prices = await stripe.prices.list({
-    active: true,
-    limit: 10,
-    expand: ['data.product'],
-  });
-  return {
-    props: { username: req.cookies.username || 'undefined', prices: prices.data },
-  };
+  return { props: { username: req.cookies.username || 'undefined', prices: await getPrices() } };
 }
 
 ReservesPage.propTypes = {

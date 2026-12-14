@@ -67,10 +67,9 @@ export async function getServerSideProps({ req }) {
     : 'http://localhost:3000';
   const email = req.cookies.email || 'undefined';
   const username = req.cookies.username || 'undefined';
-  const reserves = await axios.post(`${baseUrl}/api/reserveHandlerUser`, {
-    email,
-  });
-  const { data } = await axios.post(`${baseUrl}/api/userHandler`, { email });
+  let reserves = { data: [] }; let data = {};
+  try { reserves = await axios.post(`${baseUrl}/api/reserveHandlerUser`, { email }); } catch {}
+  try { ({ data } = await axios.post(`${baseUrl}/api/userHandler`, { email })); } catch {}
   return {
     props: {
       data,

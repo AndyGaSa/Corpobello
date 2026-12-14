@@ -27,7 +27,8 @@ export default function Reserves() {
   const [screenIsBig, setScreenSize] = useState(true);
   const [selectedHour, setSelectedHour] = useState('');
   const [selectedMinutes, setSelectedMinutes] = useState('');
-  const reserves = useSelector((store) => store.reserves);
+  const reservesRaw = useSelector((store) => store.reserves);
+  const reserves = Array.isArray(reservesRaw) ? reservesRaw : [];
   async function sendReserve() {
     try {
       const { data: session } = await axios.post('/api/stripe/checkout', {
@@ -87,9 +88,9 @@ export default function Reserves() {
     }
     if (h === 13) {
       todayBlockedMinutes?.push(30);
-      return todayBlockedMinutes;
+      return todayBlockedMinutes || [30];
     }
-    return todayBlockedMinutes;
+    return todayBlockedMinutes || [];
   }
   function onPanelChange(value) {
     setCurrentDay(value.format().substring(0, 10));

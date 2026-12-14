@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import axios from 'axios';
+import { getPrices, safeGet, demoEvents } from '../lib/demoData';
 import React from 'react';
-import Stripe from 'stripe';
+
 import Head from 'next/head';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -202,22 +203,8 @@ export async function getServerSideProps({ req }) {
   const baseUrl = process.env.VERCEL_URL
     ? `https://${process.env.VERCEL_URL}`
     : 'http://localhost:3000';
-  const { data } = await axios.get(`${baseUrl}/api/eventsHandler`);
-  const stripe = new Stripe(process.env.NEXT_PUBLIC_STRIPE_RESTRICTED_KEY, {
-    apiVersion: '2020-08-27',
-  });
-  const prices = await stripe.prices.list({
-    active: true,
-    limit: 10,
-    expand: ['data.product'],
-  });
-  return {
-    props: {
-      events: data,
-      username: req.cookies.username || 'undefined',
-      prices: prices.data,
-    },
-  };
+  const data = await safeGet(axios, `${baseUrl}/api/eventsHandler`, demoEvents);
+  return { props: { events: data, username: req.cookies.username || 'undefined', prices: await getPrices() } };
 }
 
 Home.propTypes = {

@@ -3,6 +3,7 @@ import { PropTypes } from 'prop-types';
 import { useRouter } from 'next/router';
 import Notiflix from 'notiflix';
 import axios from 'axios';
+import { safeGet, demoEvents } from '../lib/demoData';
 import React from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
@@ -111,8 +112,8 @@ export async function getServerSideProps({ req }) {
   const baseUrl = process.env.VERCEL_URL
     ? `https://${process.env.VERCEL_URL}`
     : 'http://localhost:3000';
-  const { data } = await axios.get(`${baseUrl}/api/reserveHandler`);
-  const events = await axios.get(`${baseUrl}/api/eventsHandler`);
+  const data = await safeGet(axios, `${baseUrl}/api/reserveHandler`, []);
+  const events = { data: await safeGet(axios, `${baseUrl}/api/eventsHandler`, demoEvents) };
   return {
     props: {
       username: req.cookies.username || 'undefined',
