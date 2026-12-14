@@ -5,14 +5,13 @@ import Notiflix from 'notiflix';
 import axios from 'axios';
 import { TextField, Button } from '@mui/material';
 import Head from 'next/head';
+import Link from 'next/link';
 import Header from '../components/Header';
 import styles from '../styles/Login.module.css';
 
 export default function Login({ username }) {
-  <script src="dist/notiflix-aio-3.0.2.min.js" />;
   const router = useRouter();
   const [errorStatus, setErrorStatus] = useState('');
-  const [sendClick, setClicked] = useState(1);
   const [password, setPassword] = useState('');
   const [legend, setPasswordLegend] = useState('');
   const [errorTitle, setPasswordErrorTitle] = useState(false);
@@ -27,52 +26,27 @@ export default function Login({ username }) {
         'Entendido'
       );
     }
-  }, []);
+  }, [router.query.redirect]);
   function validateEmail(email) {
-    const mailRegexp = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return mailRegexp.test(email);
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
-  function checkValidation() {
-    if (mailTitle.trim().length < 1) {
-      setMailErrorTitle(true);
-      setMailLegend("Email can't be empty");
-    } else if (!validateEmail(mailTitle)) {
-      setMailErrorTitle(true);
-      setMailLegend('Email not valid');
-    } else {
-      setMailErrorTitle(false);
-      setMailLegend('');
+  async function handleSubmit(event) {
+    event.preventDefault();
+    const mailOk = validateEmail(mailTitle.trim());
+    setMailErrorTitle(!mailOk);
+    setMailLegend(mailOk ? '' : 'Introduce un e-mail válido');
+    const passOk = password.trim().length > 0;
+    setPasswordErrorTitle(!passOk);
+    setPasswordLegend(passOk ? '' : 'La contraseña no puede estar vacía');
+    if (!mailOk || !passOk) return;
+    try {
+      await axios.post('/api/userHandler', { email: mailTitle.trim().toLowerCase(), password });
+      setErrorStatus('');
+      router.push('/');
+    } catch (error) {
+      setErrorStatus(error?.response?.data?.message || 'No se pudo iniciar sesión. Inténtalo de nuevo.');
     }
-
-    if (password.trim().length < 1) {
-      setPasswordErrorTitle(true);
-      setPasswordLegend("Password can't be empty");
-    } else {
-      setPasswordErrorTitle(false);
-      setPasswordLegend('');
-    }
-    setClicked(sendClick + 1);
   }
-  useEffect(() => {
-    (async function LoginWithApi() {
-      try {
-        if (
-          errorTitle === false &&
-          mailErrorTitle === false &&
-          validateEmail(mailTitle) === true
-        ) {
-          await axios.post('/api/userHandler', {
-            email: mailTitle?.toLowerCase(),
-            password,
-          });
-          router.push('/');
-          setErrorStatus('');
-        }
-      } catch (error) {
-        setErrorStatus(error?.response?.data?.message);
-      }
-    })();
-  }, [sendClick]);
   return (
     <>
       <Head>
@@ -83,13 +57,13 @@ export default function Login({ username }) {
         />
         <link
           rel="icon"
-          href="https://i.ibb.co/3Ryht66/Corpobello-Logo-Corto.png"
+          href="/static/images/favicon-96x96.png"
         />
         <meta charset="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta
           name="viewport"
-          content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no"
+          content="width=device-width, initial-scale=1"
         />
         <meta
           name="keywords"
@@ -109,20 +83,11 @@ export default function Login({ username }) {
               <br />
               Bienvenido de nuevo!
             </h1>
-            <form className={styles.form}>
+            <form className={styles.form} onSubmit={handleSubmit} noValidate>
               <TextField
-                autoComplete="current-password"
+                autoComplete="email" type="email" inputMode="email"
                 className={styles.loginInput}
-                onChange={(event) => {
-                  setMailTitle(event.target.value);
-                  if (mailTitle.length > 24) {
-                    setMailErrorTitle(true);
-                    setMailLegend("Can't be longer than 24 characters");
-                  } else {
-                    setMailErrorTitle(false);
-                    setMailLegend('');
-                  }
-                }}
+                onChange={(event) => { setMailTitle(event.target.value); setMailErrorTitle(false); setMailLegend(''); }}
                 autoFocus
                 error={mailErrorTitle}
                 label="E-mail"
@@ -132,34 +97,21 @@ export default function Login({ username }) {
               <TextField
                 autoComplete="current-password"
                 className={styles.loginInput}
-                onChange={(event) => {
-                  setPassword(event.target.value);
-                  if (password.length > 20) {
-                    setPasswordErrorTitle(true);
-                    setPasswordLegend("Can't be longer than 20 characters");
-                  } else {
-                    setPasswordErrorTitle(false);
-                    setPasswordLegend('');
-                  }
-                }}
+                onChange={(event) => { setPassword(event.target.value); setPasswordErrorTitle(false); setPasswordLegend(''); }}
                 error={errorTitle}
                 label="Contraseña"
                 type="password"
                 helperText={legend}
                 variant="outlined"
               />
-              <Button
-                variant="contained"
-                onClick={() => checkValidation()}
-                color="secondary"
-              >
-                Login
+              <Button variant="contained" type="submit" color="secondary">
+                Iniciar sesión
               </Button>
               <p className={styles.errorMessage}>{errorStatus}</p>
             </form>
             <span>
-              No tienes una cuenta?
-              <a href="/signup"> Registrate</a>
+              ¿No tienes una cuenta?
+              <Link href="/signup"> Regístrate</Link>
             </span>
           </section>
         </div>

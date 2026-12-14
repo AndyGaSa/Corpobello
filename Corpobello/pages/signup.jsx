@@ -10,7 +10,6 @@ import styles from '../styles/Signup.module.css';
 export default function Signup({ username }) {
   const router = useRouter();
   const [errorStatus, setErrorStatus] = useState('');
-  const [sendClick, setClicked] = useState(1);
   const [password, setPassword] = useState('');
   const [legend, setPasswordLegend] = useState('');
   const [errorTitle, setPasswordErrorTitle] = useState(false);
@@ -22,66 +21,29 @@ export default function Signup({ username }) {
   const [mailErrorTitle, setMailErrorTitle] = useState(false);
 
   function validateEmail(email) {
-    const mailRegexp = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return mailRegexp.test(email);
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
-
-  function checkValidation() {
-    if (mailTitle.trim().length < 1) {
-      setMailErrorTitle(true);
-      setMailLegend('El E-mail no puede estar vacio!');
-    } else if (!validateEmail(mailTitle)) {
-      setMailErrorTitle(true);
-      setMailLegend('Vaya! Parece que tu email no es valido...');
-    } else {
-      setMailErrorTitle(false);
-      setMailLegend('');
+  async function handleSubmit(event) {
+    event.preventDefault();
+    const nameOk = name.trim().length > 0;
+    setNameErrorTitle(!nameOk);
+    setNameLegend(nameOk ? '' : 'El campo nombre no puede estar vacío');
+    const mailOk = validateEmail(mailTitle.trim());
+    setMailErrorTitle(!mailOk);
+    setMailLegend(mailOk ? '' : 'Introduce un e-mail válido');
+    const passOk = password.trim().length >= 6;
+    setPasswordErrorTitle(!passOk);
+    setPasswordLegend(passOk ? '' : 'La contraseña debe tener al menos 6 caracteres');
+    if (!nameOk || !mailOk || !passOk) return;
+    try {
+      await axios.post('/api/signup', { name: name.trim(), email: mailTitle.trim().toLowerCase(), password });
+      await axios.post('/api/userHandler', { email: mailTitle.trim().toLowerCase(), password });
+      setErrorStatus('');
+      router.push('/');
+    } catch {
+      setErrorStatus('Ya existe un usuario con este mail o no se pudo registrar. Inténtalo de nuevo.');
     }
-
-    if (password.trim().length < 1) {
-      setPasswordErrorTitle(true);
-      setPasswordLegend('La contraseña  no puede estar vacia!');
-    } else {
-      setPasswordErrorTitle(false);
-      setPasswordLegend('');
-    }
-
-    if (name.trim().length < 1) {
-      setNameErrorTitle(true);
-      setNameLegend('El campo nombre no puede estar vacio!');
-    } else {
-      setNameErrorTitle(false);
-      setNameLegend('');
-    }
-    setClicked(sendClick + 1);
   }
-
-  useEffect(() => {
-    (async function signupAndLogin() {
-      try {
-        if (
-          errorTitle === false &&
-          nameErrorTitle === false &&
-          mailErrorTitle === false &&
-          validateEmail(mailTitle) === true
-        ) {
-          await axios.post('/api/signup', {
-            name,
-            email: mailTitle.toLowerCase(),
-            password,
-          });
-          await axios.post('/api/userHandler', {
-            email: mailTitle.toLowerCase(),
-            password,
-          });
-          router.push('/');
-          setErrorStatus('');
-        }
-      } catch (error) {
-        setErrorStatus('Ya existe un usuario con este mail...');
-      }
-    })();
-  }, [sendClick]);
   return (
     <>
       <Head>
@@ -92,13 +54,13 @@ export default function Signup({ username }) {
         />
         <link
           rel="icon"
-          href="https://i.ibb.co/3Ryht66/Corpobello-Logo-Corto.png"
+          href="/static/images/favicon-96x96.png"
         />
         <meta charset="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta
           name="viewport"
-          content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no"
+          content="width=device-width, initial-scale=1"
         />
         <meta
           name="keywords"
@@ -116,24 +78,13 @@ export default function Signup({ username }) {
             <h1>
               Bienvenid@
               <br />
-              Registrate y unete!
+              Regístrate y únete!
             </h1>
-            <form className={styles.form}>
+            <form className={styles.form} onSubmit={handleSubmit} noValidate>
               <TextField
-                autoComplete="current-password"
+                autoComplete="name"
                 className={styles.loginInput}
-                onChange={(event) => {
-                  setName(event.target.value);
-                  if (name.length > 24) {
-                    setNameErrorTitle(true);
-                    setNameLegend(
-                      'El campo nombre no puede ser mas largo de 24 letras...'
-                    );
-                  } else {
-                    setNameErrorTitle(false);
-                    setNameLegend('');
-                  }
-                }}
+                onChange={(event) => { setName(event.target.value); setNameErrorTitle(false); setNameLegend(''); }}
                 autoFocus
                 error={nameErrorTitle}
                 label="Nombre y Apellidos"
@@ -141,48 +92,26 @@ export default function Signup({ username }) {
                 variant="outlined"
               />
               <TextField
-                autoComplete="current-password"
+                autoComplete="email" type="email" inputMode="email"
                 className={styles.loginInput}
-                onChange={(event) => {
-                  setMailTitle(event.target.value);
-                  if (mailTitle.length > 50) {
-                    setMailErrorTitle(true);
-                    setMailLegend(
-                      'El campo e-mail no puede ser mas largo de 50 caracteres!'
-                    );
-                  } else {
-                    setMailErrorTitle(false);
-                    setMailLegend('');
-                  }
-                }}
+                onChange={(event) => { setMailTitle(event.target.value); setMailErrorTitle(false); setMailLegend(''); }}
                 error={mailErrorTitle}
                 label="E-mail"
                 helperText={mailLegend}
                 variant="outlined"
               />
               <TextField
-                autoComplete="current-password"
+                autoComplete="new-password"
                 className={styles.loginInput}
-                onChange={(event) => {
-                  setPassword(event.target.value);
-                  if (password.length > 30) {
-                    setPasswordErrorTitle(true);
-                    setPasswordLegend(
-                      'La contraseña no puede ser mas larga de 30 caracteres!'
-                    );
-                  } else {
-                    setPasswordErrorTitle(false);
-                    setPasswordLegend('');
-                  }
-                }}
+                onChange={(event) => { setPassword(event.target.value); setPasswordErrorTitle(false); setPasswordLegend(''); }}
                 error={errorTitle}
                 label="Contraseña"
                 type="password"
                 helperText={legend}
                 variant="outlined"
               />
-              <Button variant="contained" onClick={() => checkValidation()}>
-                estoy list@
+              <Button variant="contained" type="submit">
+                Crear cuenta
               </Button>
               <p className={styles.errorMessage}>{errorStatus}</p>
             </form>

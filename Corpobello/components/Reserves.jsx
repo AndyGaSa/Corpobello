@@ -21,15 +21,18 @@ export default function Reserves() {
   const [currentDay, setCurrentDay] = useState(
     moment(new Date()).format('YYYY-MM-DD')
   );
-  const [disabledDates, setDisabledDates] = useState([]);
   const [service, setService] = useState('');
   const [personal, setPersonal] = useState('');
-  const [screenIsBig, setScreenSize] = useState(true);
-  const [selectedHour, setSelectedHour] = useState('');
-  const [selectedMinutes, setSelectedMinutes] = useState('');
+  const screenIsBig = ['xxl','xl','lg','md'].includes(colSize);
+  const [selectedHour, setSelectedHour] = useState('08');
+  const [selectedMinutes, setSelectedMinutes] = useState('00');
   const reservesRaw = useSelector((store) => store.reserves);
   const reserves = Array.isArray(reservesRaw) ? reservesRaw : [];
   async function sendReserve() {
+    if (!name.trim() || !tel || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !service || !personal) {
+      Notiflix.Report.warning('Faltan datos', 'Completa nombre, teléfono, e-mail válido, servicio y personal antes de reservar.', 'Entendido');
+      return;
+    }
     try {
       const { data: session } = await axios.post('/api/stripe/checkout', {
         success_url: window.location.href,
@@ -47,11 +50,13 @@ export default function Reserves() {
         service,
         personal,
       });
-      // stripe-js no longer offers redirectToCheckout; the Checkout
-      // session URL is the supported redirect.
+      if (session.demo) {
+        Notiflix.Report.success('¡Reserva registrada!', 'Modo demostración: tu reserva ha quedado guardada sin pago.', 'Genial!');
+        return;
+      }
       window.location.href = session.url;
     } catch (error) {
-      Notiflix.Report.failure('Error!', { error }, 'Ok');
+      Notiflix.Report.failure('Error!', 'No se pudo completar la reserva. Inténtalo de nuevo.', 'Ok');
     }
   }
   function onServiceChange(value) {
@@ -100,30 +105,16 @@ export default function Reserves() {
     return (
       disabledDates?.includes(day) ||
       !moment(day, 'YYYY-MM-DD').isBusinessDay() ||
-      current.isBefore(dayjs())
+      current.isBefore(dayjs().startOf('day'))
     );
   }
   function getAndSetReserves() {
     dispatch(loadReserves());
   }
-  useEffect(() => {
-    if (reserves.length > 0) {
-      let reservesDate = reserves.filter((reserve) => reserve.freeTime < 1);
-      reservesDate = reservesDate.map((reserve) => reserve.day);
-      setDisabledDates(reservesDate);
-    }
-  }, [reserves]);
+  const disabledDates = reserves.filter((reserve) => reserve.freeTime < 1).map((reserve) => reserve.day);
   useEffect(() => {
     getAndSetReserves();
   }, []);
-  useEffect(() => {
-    setScreenSize(
-      colSize === 'xxl' ||
-        colSize === 'xl' ||
-        colSize === 'lg' ||
-        colSize === 'md'
-    );
-  }, [colSize]);
   return (
     <section className={styles.ReservesBg}>
       <div className={styles.Reserves}>
@@ -141,7 +132,7 @@ export default function Reserves() {
             <Form.Item name="nombre" rules={[{ required: true }]}>
               <Input
                 className={styles.ReserveInput}
-                placeholder="Nombre y Apellidos"
+                placeholder="Nombre y Apellidos" autoComplete="name"
                 onChange={(event) => setName(event.target.value)}
               />
             </Form.Item>
@@ -149,14 +140,14 @@ export default function Reserves() {
               <Input
                 type="number"
                 className={styles.ReserveInput}
-                placeholder="Teléfono"
+                placeholder="Teléfono" inputMode="tel" autoComplete="tel"
                 onChange={(event) => setTel(event.target.value)}
               />
             </Form.Item>
             <Form.Item name="email" rules={[{ required: true }]}>
               <Input
                 className={styles.ReserveInput}
-                placeholder="E-mail"
+                placeholder="E-mail" type="email" autoComplete="email"
                 onChange={(event) => setEmail(event.target.value)}
               />
             </Form.Item>

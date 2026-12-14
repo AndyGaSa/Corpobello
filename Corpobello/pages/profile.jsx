@@ -27,13 +27,13 @@ export default function Profile({ username, data, reserves }) {
         />
         <link
           rel="icon"
-          href="https://i.ibb.co/3Ryht66/Corpobello-Logo-Corto.png"
+          href="/static/images/favicon-96x96.png"
         />
         <meta charset="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta
           name="viewport"
-          content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no"
+          content="width=device-width, initial-scale=1"
         />
         <meta
           name="keywords"

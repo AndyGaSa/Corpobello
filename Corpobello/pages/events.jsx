@@ -19,13 +19,13 @@ export default function Events({ username, events }) {
         />
         <link
           rel="icon"
-          href="https://i.ibb.co/3Ryht66/Corpobello-Logo-Corto.png"
+          href="/static/images/favicon-96x96.png"
         />
         <meta charset="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta
           name="viewport"
-          content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no"
+          content="width=device-width, initial-scale=1"
         />
         <meta
           name="keywords"
@@ -48,9 +48,9 @@ export default function Events({ username, events }) {
               <li key={event.title} className={stylesHome.serviceCardOne}>
                 <div>
                   <h3>{event.title.toUpperCase()}</h3>
-                  <h4>{event.date}</h4>
+                  <h4>{new Date(`${event.date}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</h4>
                   <p>{event.description}</p>
-                  <Link href="/events"> CUENTAME MAS</Link>
+                  <Link href="/reserves"> RESERVA TU PLAZA</Link>
                 </div>
               </li>
             ))}

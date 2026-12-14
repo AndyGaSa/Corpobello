@@ -6,7 +6,9 @@ import React from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import Image from 'next/image';
-import Reserves from '../components/Reserves';
+import dynamic from 'next/dynamic';
+
+const Reserves = dynamic(() => import('../components/Reserves'), { ssr: false });
 import Header from '../components/Header';
 import downArrow from '../public/static/images/downArrow.svg';
 import Masajista from '../public/static/images/Masajista1.jpeg';
@@ -27,7 +29,7 @@ export default function Home({ events, username, prices }) {
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta
           name="viewport"
-          content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no"
+          content="width=device-width, initial-scale=1"
         />
         <meta
           name="keywords"
@@ -39,7 +41,7 @@ export default function Home({ events, username, prices }) {
         <meta name="theme-color" content="#417505" />
         <link
           rel="icon"
-          href="https://i.ibb.co/3Ryht66/Corpobello-Logo-Corto.png"
+          href="/static/images/favicon-96x96.png"
         />
       </Head>
       <Header username={username} />
@@ -79,7 +81,7 @@ export default function Home({ events, username, prices }) {
             <li className={styles.serviceCardOne}>
               <div>
                 <h3>MASAJES</h3>
-                <h4>CUIDAMOS TU PELO</h4>
+                <h4>RELAJA TU CUERPO</h4>
                 <p>
                   Nuestros masajistas te brindan una experiencia relajante y
                   rejuvenecedora. ¡Descubre el bienestar en Corpobello!
@@ -102,7 +104,7 @@ export default function Home({ events, username, prices }) {
             <li className={styles.serviceCardThree}>
               <div>
                 <h3>SPA</h3>
-                <h4>CUIDAMOS TU PELO</h4>
+                <h4>RENUEVA TU PIEL</h4>
                 <p>
                   Relájate y renueva tus sentidos en nuestro spa. Disfruta de
                   tratamientos de bienestar indulgentes y cuidadosamente
@@ -148,7 +150,7 @@ export default function Home({ events, username, prices }) {
             />
           </div>
         </picture>
-        <section className={styles.ourEmployeesBg} id="services">
+        <section className={styles.ourEmployeesBg} id="equipo">
           <div className={styles.ourEmployees}>
             <h3>CORPOBELLO</h3>
             <h2>CONOCE A NUESTRO EQUIPO</h2>

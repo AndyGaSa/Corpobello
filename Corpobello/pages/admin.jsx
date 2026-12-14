@@ -13,6 +13,9 @@ import Header from '../components/Header';
 
 export default function Admin({ username, reserves, events }) {
   const router = useRouter();
+  React.useEffect(() => {
+    if (!username || username === 'undefined') router.replace('/login?redirect=true');
+  }, [username, router]);
   async function deleteReserve(reserveId) {
     try {
       await axios.delete('/api/reserveHandler', { data: { reserveId } });
@@ -23,7 +26,7 @@ export default function Admin({ username, reserves, events }) {
       );
       router.reload(window.location.pathname);
     } catch (error) {
-      Notiflix.Report.failure('Error!', { error }, 'Ok');
+      Notiflix.Report.failure('Error!', 'No se pudo completar la acción. Inténtalo de nuevo.', 'Ok');
     }
   }
   async function deleteEvent(eventId) {
@@ -36,7 +39,7 @@ export default function Admin({ username, reserves, events }) {
       );
       router.reload(window.location.pathname);
     } catch (error) {
-      Notiflix.Report.failure('Error!', { error }, 'Ok');
+      Notiflix.Report.failure('Error!', 'No se pudo completar la acción. Inténtalo de nuevo.', 'Ok');
     }
   }
   return (
@@ -49,13 +52,13 @@ export default function Admin({ username, reserves, events }) {
         />
         <link
           rel="icon"
-          href="https://i.ibb.co/3Ryht66/Corpobello-Logo-Corto.png"
+          href="/static/images/favicon-96x96.png"
         />
         <meta charset="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta
           name="viewport"
-          content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no"
+          content="width=device-width, initial-scale=1"
         />
         <meta
           name="keywords"
@@ -74,6 +77,7 @@ export default function Admin({ username, reserves, events }) {
         </div>
         <section className={styles.ourServices}>
           <h2>RESERVAS: </h2>
+          {(!reserves || reserves.length === 0) && <p>Sin reservas por ahora.</p>}
           <ul className={stylesHome.servicesCards}>
             {reserves?.map((reserve) => (
               <li key={reserve._id} className={styles.serviceCardOne}>
@@ -90,6 +94,7 @@ export default function Admin({ username, reserves, events }) {
           </ul>
           <hr />
           <h2>EVENTOS:</h2>
+          {(!events || events.length === 0) && <p>Sin eventos por ahora.</p>}
           <ul className={stylesHome.servicesCards}>
             {events?.map((event) => (
               <li key={event.title} className={styles.serviceCardTwo}>

@@ -22,9 +22,9 @@ export default function Footer() {
           <h5>DIRECCIÓN:</h5>
           <p>Calle Baldomer Sola 164</p>
           <h5>TELÉFONO:</h5>
-          <p>935005616</p>
+          <p><a href="tel:+34935005616">935 00 56 16</a></p>
           <h5>E- MAIL:</h5>
-          <p>corpobello@gmail.com</p>
+          <p><a href="mailto:corpobello@gmail.com">corpobello@gmail.com</a></p>
         </div>
         <div>
           <h5>HORARIO:</h5>
@@ -36,12 +36,12 @@ export default function Footer() {
             excepto festivos
           </p>
           <h5>NUESTRAS REDES:</h5>
-          <Link href="https://m.facebook.com/corpobelloBCN/?locale2=es_ES" className={`${styles.anchor} ${styles.facebook}`}><FaFacebook className="rrssIcon" size={30} /></Link>
-          <Link href="https://www.instagram.com/corpobellointegral/" className={`${styles.anchor} ${styles.instagram}`}><FaInstagram className="rrssIcon" size={30} /></Link>
+          <Link href="https://m.facebook.com/corpobelloBCN/?locale2=es_ES" className={`${styles.anchor} ${styles.facebook}`} aria-label="Facebook de Corpobello"><FaFacebook className="rrssIcon" size={30} /></Link>
+          <Link href="https://www.instagram.com/corpobellointegral/" className={`${styles.anchor} ${styles.instagram}`} aria-label="Instagram de Corpobello"><FaInstagram className="rrssIcon" size={30} /></Link>
         </div>
       </div>
       <div className={styles.footerCopyContainer}>
-        <span>Copyright © 2021 CORPOBELLO.</span>
+        <span>Copyright © {new Date().getFullYear()} CORPOBELLO.</span>
       </div>
     </footer>
   );

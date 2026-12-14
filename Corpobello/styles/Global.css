@@ -327,7 +327,7 @@ input[type='number'] {
 }
 
 /* --- Mobile visual refactor (2026-12-14) --- */
-html, body { overflow-x: clip; max-width: 100%; }
+html, body { max-width: 100%; }
 img:not([data-nimg='fill']) { max-width: 100%; height: auto; }
 header { position: sticky; top: 0; z-index: 9999; }
 header > .bigHeader { position: relative; height: clamp(64px, 13vh, 96px); }
@@ -350,3 +350,26 @@ header .logo { width: auto; height: clamp(28px, 5vh, 44px); max-width: 38vw; obj
   .actualPage, .notActual { font-size: 22px; width: min(78vw, 340px); }
 }
 @media (max-width: 1350px) { .mobile-menu__icon { width: 26px; } }
+
+/* --- QA completo 2026-12-14 --- */
+header { position: sticky; top: 0; z-index: 9999; }
+header > .bigHeaderPink, .mobile-menuPink { background: #c25e6a; }
+.mobile-menu__container { background: #4c4b4a; background-image: none; filter: none; }
+.mobile-menu__list { background-color: transparent; width: 100%; }
+.mobile-menu__item a { color: #fff; }
+input, select, textarea { font-size: 16px; }
+.ant-select { width: 100%; }
+.ant-form-item-control-input-content > .ant-select > .ant-select-selector {
+  padding: 0 16px; min-height: 56px; border-radius: 10px; align-items: center;
+}
+.ant-select-selection-placeholder, .ant-select-selection-item { font-size: 16px !important; }
+.ant-picker { width: 100%; min-height: 56px; }
+.ant-input { min-height: 56px; font-size: 16px; }
+iframe { max-width: 100%; }
+@media (max-width: 1350px) {
+  .mobile-menu, .mobile-menuPink { position: relative; }
+  .mobile-menuPink { background: #c25e6a; }
+}
+
+.mobile-menu__item a.actualPage { color: #bf4b4b; }
+.ant-select-selector { min-height: 56px !important; align-items: center; }

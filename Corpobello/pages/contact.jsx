@@ -10,10 +10,10 @@ export default function Contact({ username }) {
       <Head>
         <title>Corpobello - Contacto</title>
         <meta name="description" content="Tu centro de estetica y peluqueria de confianza en Badalona" />
-        <link rel="icon" href="https://i.ibb.co/3Ryht66/Corpobello-Logo-Corto.png" />
+        <link rel="icon" href="/static/images/favicon-96x96.png" />
         <meta charset="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-        <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="keywords" content="Estetica Belleza Peluqueria Salon Masajes Masaje Spa Badalona" />
 
         <link rel="manifest" href="/manifest.webmanifest" />
@@ -32,9 +32,9 @@ export default function Contact({ username }) {
             <h4>DIRECCIÓN:</h4>
             <p>Calle Baldomer Sola 164</p>
             <h4>TELÉFONO:</h4>
-            <p>935005616</p>
+            <p><a href="tel:+34935005616">935 00 56 16</a></p>
             <h4>E- MAIL:</h4>
-            <p>corpobello@gmail.com</p>
+            <p><a href="mailto:corpobello@gmail.com">corpobello@gmail.com</a></p>
             <hr />
             <h4>HORARIO:</h4>
             <p>08:00 - 20:00</p>

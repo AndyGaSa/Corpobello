@@ -1,4 +1,6 @@
 .portraitDiv{
+    background-color: #7a4a52;
+    background-blend-mode: multiply;
     background-image:
     url(https://images.unsplash.com/photo-1591343395082-e120087004b4?ixid=MnwxMjA3fDB8MHxzZWFyY2h8NDl8fGNvbnRhY3QlMjB1cyUyMHNwYXxlbnwwfHwwfHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=700&q=60);
     width: 100%;
