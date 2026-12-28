@@ -9,12 +9,18 @@ export default function Contact({ username }) {
     <>
       <Head>
         <title>Corpobello - Contacto</title>
-        <meta name="description" content="Tu centro de estetica y peluqueria de confianza en Badalona" />
+        <meta
+          name="description"
+          content="Tu centro de estetica y peluqueria de confianza en Badalona"
+        />
         <link rel="icon" href="/static/images/favicon-96x96.png" />
         <meta charset="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="keywords" content="Estetica Belleza Peluqueria Salon Masajes Masaje Spa Badalona" />
+        <meta
+          name="keywords"
+          content="Estetica Belleza Peluqueria Salon Masajes Masaje Spa Badalona"
+        />
 
         <link rel="manifest" href="/manifest.webmanifest" />
 
@@ -32,9 +38,13 @@ export default function Contact({ username }) {
             <h4>DIRECCIÓN:</h4>
             <p>Calle Baldomer Sola 164</p>
             <h4>TELÉFONO:</h4>
-            <p><a href="tel:+34935005616">935 00 56 16</a></p>
+            <p>
+              <a href="tel:+34935005616">935 00 56 16</a>
+            </p>
             <h4>E- MAIL:</h4>
-            <p><a href="mailto:corpobello@gmail.com">corpobello@gmail.com</a></p>
+            <p>
+              <a href="mailto:corpobello@gmail.com">corpobello@gmail.com</a>
+            </p>
             <hr />
             <h4>HORARIO:</h4>
             <p>08:00 - 20:00</p>
@@ -46,7 +56,15 @@ export default function Contact({ username }) {
             </p>
           </div>
           <div>
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2990.808035871469!2d2.2325336159274776!3d41.443386779259065!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a4bb689555eb33%3A0x785edbf7358e869a!2sCorpo%20Bello!5e0!3m2!1sca!2ses!4v1631268488885!5m2!1sca!2ses" frameBorder="0" width="800" height="450" allowFullScreen="" title="contactMap" loading="lazy" />
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2990.808035871469!2d2.2325336159274776!3d41.443386779259065!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a4bb689555eb33%3A0x785edbf7358e869a!2sCorpo%20Bello!5e0!3m2!1sca!2ses!4v1631268488885!5m2!1sca!2ses"
+              frameBorder="0"
+              width="800"
+              height="450"
+              allowFullScreen=""
+              title="contactMap"
+              loading="lazy"
+            />
           </div>
         </div>
       </main>

@@ -6,8 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
-    "test": "jest --watchAll --collect-coverage"
+    "lint": "bun --bun eslint .",
+    "test": "bun test --coverage",
+    "fmt": "bun x oxfmt@0.84.0 __tests__ components config lib models pages redux styles utils test next.config.js eslint.config.mjs package.json",
+    "fmt:check": "bun x oxfmt@0.84.0 --check __tests__ components config lib models pages redux styles utils test next.config.js eslint.config.mjs package.json",
+    "check": "bun run lint && bun test"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -21,7 +24,6 @@
     "dayjs": "^1.11.23",
     "debug": "^4.4.3",
     "dotenv": "^18.0.10",
-    "jest-environment-node": "^30.5.2",
     "jsonwebtoken": "^9.0.3",
     "moment": "^2.31.0",
     "moment-business-days": "^1.2.0",
@@ -42,14 +44,12 @@
     "use-media-antd-query": "^1.1.0"
   },
   "devDependencies": {
+    "@happy-dom/global-registrator": "^20.0.0",
+    "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
-    "babel-jest": "^30.5.2",
     "eslint": "^10.17.0",
-    "eslint-config-next": "^16.5.1",
-    "identity-obj-proxy": "^3.0.0",
-    "jest": "^30.5.2",
-    "react-test-renderer": "^19.3.1"
+    "eslint-config-next": "^16.5.1"
   },
   "overrides": {
     "@babel/runtime": "^7.26.10",
@@ -57,6 +57,8 @@
     "minimatch": "^11.0.13"
   },
   "engines": {
+    "bun": ">=1.2.0",
     "node": "26.x"
-  }
+  },
+  "packageManager": "bun@1.4.4"
 }

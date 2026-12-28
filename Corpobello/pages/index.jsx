@@ -27,10 +27,7 @@ export default function Home({ events, username, prices }) {
         />
         <meta charset="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1"
-        />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
           name="keywords"
           content="Estetica Belleza Peluqueria Salon Masajes Masaje Spa Badalona"
@@ -39,10 +36,7 @@ export default function Home({ events, username, prices }) {
         <link rel="manifest" href="/manifest.webmanifest" />
 
         <meta name="theme-color" content="#417505" />
-        <link
-          rel="icon"
-          href="/static/images/favicon-96x96.png"
-        />
+        <link rel="icon" href="/static/images/favicon-96x96.png" />
       </Head>
       <Header username={username} />
       <main>
@@ -55,21 +49,22 @@ export default function Home({ events, username, prices }) {
               LA ESTRELLA
             </h2>
             <p>
-              ¡Bienvenido/a a Corpobello, el lugar donde tu belleza brilla con
-              luz propia! Como centro de estética y peluquería situado en la
-              encantadora ciudad de Badalona, Barcelona, nos enorgullecemos en
-              ofrecerte una experiencia única y personalizada para que te
-              sientas como la estrella que eres.
+              ¡Bienvenido/a a Corpobello, el lugar donde tu belleza brilla con luz propia! Como
+              centro de estética y peluquería situado en la encantadora ciudad de Badalona,
+              Barcelona, nos enorgullecemos en ofrecerte una experiencia única y personalizada para
+              que te sientas como la estrella que eres.
             </p>
             <Link href="/reserves">RESERVA YA</Link>
             <div className={styles.arrowbounce}>
-              <Link href="#services"><Image
-                    src={downArrow}
-                    className={styles.arrowDown}
-                    width={40}
-                    height={40}
-                    alt="Arrow Down"
-                  /></Link>
+              <Link href="#services">
+                <Image
+                  src={downArrow}
+                  className={styles.arrowDown}
+                  width={40}
+                  height={40}
+                  alt="Arrow Down"
+                />
+              </Link>
             </div>
           </div>
         </section>
@@ -83,8 +78,8 @@ export default function Home({ events, username, prices }) {
                 <h3>MASAJES</h3>
                 <h4>RELAJA TU CUERPO</h4>
                 <p>
-                  Nuestros masajistas te brindan una experiencia relajante y
-                  rejuvenecedora. ¡Descubre el bienestar en Corpobello!
+                  Nuestros masajistas te brindan una experiencia relajante y rejuvenecedora.
+                  ¡Descubre el bienestar en Corpobello!
                 </p>
                 <Link href="/services"> CUENTAME MAS</Link>
               </div>
@@ -94,9 +89,8 @@ export default function Home({ events, username, prices }) {
                 <h3>PELUQUERIA</h3>
                 <h4>CUIDAMOS TU PELO</h4>
                 <p>
-                  Descubre un oasis de belleza. Nuestro equipo de talentosos
-                  estilistas realza tu estilo único con cortes y peinados
-                  personalizados.
+                  Descubre un oasis de belleza. Nuestro equipo de talentosos estilistas realza tu
+                  estilo único con cortes y peinados personalizados.
                 </p>
                 <Link href="/services"> CUENTAME MAS</Link>
               </div>
@@ -106,9 +100,8 @@ export default function Home({ events, username, prices }) {
                 <h3>SPA</h3>
                 <h4>RENUEVA TU PIEL</h4>
                 <p>
-                  Relájate y renueva tus sentidos en nuestro spa. Disfruta de
-                  tratamientos de bienestar indulgentes y cuidadosamente
-                  diseñados.
+                  Relájate y renueva tus sentidos en nuestro spa. Disfruta de tratamientos de
+                  bienestar indulgentes y cuidadosamente diseñados.
                 </p>
                 <Link href="/services"> CUENTAME MAS</Link>
               </div>
@@ -157,41 +150,29 @@ export default function Home({ events, username, prices }) {
             <ul className={styles.employeesCard}>
               <li>
                 <div className={styles.employeesAvatarDiv}>
-                  <Image
-                    src={Peluquera}
-                    className={styles.employeesAvatar}
-                    alt="Peluqueria"
-                    fill
-                  />
+                  <Image src={Peluquera} className={styles.employeesAvatar} alt="Peluqueria" fill />
                 </div>
                 <div>
                   <h3>TERESA</h3>
                   <h4>Peluqueria</h4>
                   <p>
-                    Con más de una década de experiencia, Teresa crea cortes y
-                    peinados que realzan tu belleza única. Su enfoque
-                    personalizado y calidez te harán sentir cómodo/a en cada
-                    visita.
+                    Con más de una década de experiencia, Teresa crea cortes y peinados que realzan
+                    tu belleza única. Su enfoque personalizado y calidez te harán sentir cómodo/a en
+                    cada visita.
                   </p>
                 </div>
               </li>
               <li>
                 <div className={styles.employeesAvatarDiv}>
-                  <Image
-                    src={Masajista}
-                    className={styles.employeesAvatar}
-                    alt="Peluqueria"
-                    fill
-                  />
+                  <Image src={Masajista} className={styles.employeesAvatar} alt="Peluqueria" fill />
                 </div>
                 <div>
                   <h3>MARISOL SANCHEZ </h3>
                   <h4>Masajes y Estetica</h4>
                   <p>
-                    Marisol ofrece masajes terapéuticos personalizados para
-                    liberar tensiones y revitalizar tu cuerpo. Su ambiente
-                    tranquilo te hará disfrutar de una experiencia relajante y
-                    renovadora.
+                    Marisol ofrece masajes terapéuticos personalizados para liberar tensiones y
+                    revitalizar tu cuerpo. Su ambiente tranquilo te hará disfrutar de una
+                    experiencia relajante y renovadora.
                   </p>
                 </div>
               </li>
@@ -208,7 +189,13 @@ export async function getServerSideProps({ req }) {
     ? `https://${process.env.VERCEL_URL}`
     : 'http://localhost:3000';
   const data = await safeGet(axios, `${baseUrl}/api/eventsHandler`, demoEvents);
-  return { props: { events: data, username: req.cookies.username || 'undefined', prices: await getPrices() } };
+  return {
+    props: {
+      events: data,
+      username: req.cookies.username || 'undefined',
+      prices: await getPrices(),
+    },
+  };
 }
 
 Home.propTypes = {

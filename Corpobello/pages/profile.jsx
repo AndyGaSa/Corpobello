@@ -25,16 +25,10 @@ export default function Profile({ username, data, reserves }) {
           name="description"
           content="Tu centro de estetica y peluqueria de confianza en Badalona"
         />
-        <link
-          rel="icon"
-          href="/static/images/favicon-96x96.png"
-        />
+        <link rel="icon" href="/static/images/favicon-96x96.png" />
         <meta charset="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1"
-        />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
           name="keywords"
           content="Estetica Belleza Peluqueria Salon Masajes Masaje Spa Badalona"
@@ -49,11 +43,7 @@ export default function Profile({ username, data, reserves }) {
         <section className={styles.UserContainer}>
           <div className={styles.UserInfoContainer}>
             <div />
-            <UserForm
-              reserves={reserves}
-              user={data}
-              className={styles.UserForm}
-            />
+            <UserForm reserves={reserves} user={data} className={styles.UserForm} />
           </div>
         </section>
       </main>
@@ -67,9 +57,14 @@ export async function getServerSideProps({ req }) {
     : 'http://localhost:3000';
   const email = req.cookies.email || 'undefined';
   const username = req.cookies.username || 'undefined';
-  let reserves = { data: [] }; let data = {};
-  try { reserves = await axios.post(`${baseUrl}/api/reserveHandlerUser`, { email }); } catch {}
-  try { ({ data } = await axios.post(`${baseUrl}/api/userHandler`, { email })); } catch {}
+  let reserves = { data: [] };
+  let data = {};
+  try {
+    reserves = await axios.post(`${baseUrl}/api/reserveHandlerUser`, { email });
+  } catch {}
+  try {
+    ({ data } = await axios.post(`${baseUrl}/api/userHandler`, { email }));
+  } catch {}
   return {
     props: {
       data,

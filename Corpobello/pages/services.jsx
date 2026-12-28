@@ -15,16 +15,10 @@ export default function Services({ username }) {
           name="description"
           content="Tu centro de estetica y peluqueria de confianza en Badalona"
         />
-        <link
-          rel="icon"
-          href="/static/images/favicon-96x96.png"
-        />
+        <link rel="icon" href="/static/images/favicon-96x96.png" />
         <meta charset="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1"
-        />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
           name="keywords"
           content="Estetica Belleza Peluqueria Salon Masajes Masaje Spa Badalona"
@@ -47,8 +41,8 @@ export default function Services({ username }) {
                 <h3>MASAJES</h3>
                 <h4>RELAJA TU CUERPO</h4>
                 <p>
-                  Nuestros masajistas te brindan una experiencia relajante y
-                  rejuvenecedora. ¡Descubre el bienestar en Corpobello!
+                  Nuestros masajistas te brindan una experiencia relajante y rejuvenecedora.
+                  ¡Descubre el bienestar en Corpobello!
                 </p>
                 <Link href="/reserves"> RESERVA TU CITA</Link>
               </div>
@@ -58,9 +52,8 @@ export default function Services({ username }) {
                 <h3>PELUQUERIA</h3>
                 <h4>CUIDAMOS TU PELO</h4>
                 <p>
-                  Descubre un oasis de belleza. Nuestro equipo de talentosos
-                  estilistas realza tu estilo único con cortes y peinados
-                  personalizados.
+                  Descubre un oasis de belleza. Nuestro equipo de talentosos estilistas realza tu
+                  estilo único con cortes y peinados personalizados.
                 </p>
                 <Link href="/reserves"> RESERVA TU CITA</Link>
               </div>
@@ -70,9 +63,8 @@ export default function Services({ username }) {
                 <h3>SPA</h3>
                 <h4>RENUEVA TU PIEL</h4>
                 <p>
-                  Relájate y renueva tus sentidos en nuestro spa. Disfruta de
-                  tratamientos de bienestar indulgentes y cuidadosamente
-                  diseñados.
+                  Relájate y renueva tus sentidos en nuestro spa. Disfruta de tratamientos de
+                  bienestar indulgentes y cuidadosamente diseñados.
                 </p>
                 <Link href="/reserves"> RESERVA TU CITA</Link>
               </div>

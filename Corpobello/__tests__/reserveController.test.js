@@ -1,187 +1,109 @@
-import { verify } from 'jsonwebtoken';
-import Reserve from '../models/reserveModel';
-import handleError from '../utils/handleError';
-import {
-  createNewReserve,
-  getReserves,
-  deleteReserve,
-  updateReserve,
-} from '../lib/controllers/reserveController';
+import { describe, test, expect, mock } from 'bun:test';
 
-jest.mock('jsonwebtoken', () => ({
-  ...jest.requireActual('jsonwebtoken'), // import and retain the original functionalities
-  verify: jest.fn(null, 'decoded'), // overwrite verify
-}));
+const Reserve = {
+  create: mock(async () => ({})),
+  find: mock(async () => ({})),
+  findByIdAndDelete: mock(async () => ({ date: '2026-01-01' })),
+  findByIdAndUpdate: mock(async () => ({})),
+};
+const Calendar = {
+  find: mock(async () => ({})),
+  findOne: mock(async () => null),
+  create: mock(async (doc) => doc),
+  findOneAndUpdate: mock(async () => ({})),
+};
+const verify = mock((token, secret, callback) => callback(null, { sub: '1' }));
 
-jest.mock('../../models/reserveModel');
-jest.mock('../../utils/handleError');
+mock.module('../models/reserveModel', () => ({ default: Reserve }));
+mock.module('../models/calendarModel', () => ({ default: Calendar }));
+mock.module('jsonwebtoken', () => ({ verify, sign: mock(async () => 'jwt') }));
+
+const { createNewReserve, getReserves, getReservesAuthorized, deleteReserve, updateReserve } =
+  await import('../lib/controllers/reserveController');
+
+const makeRes = () => ({
+  send: mock(() => {}),
+  status: mock(() => ({ json: mock(() => {}) })),
+  json: mock(() => {}),
+});
+const reserveBody = () => ({
+  service: 'spa',
+  date: { day: '2026-01-01', hour: '10', minute: '0' },
+});
 
 describe('Given a createNewReserve function', () => {
-  describe('When is invoked', () => {
-    describe('And it gets resolved', () => {
-      test('Then req.send should have been called', async () => {
-        const req = {
-          body: {},
-        };
-        const res = {
-          send: jest.fn(),
-          status: jest.fn(),
-        };
+  test('When it resolves, Then res.send should have been called', async () => {
+    const res = makeRes();
+    Reserve.create.mockResolvedValue({});
+    Calendar.findOne.mockResolvedValue(null);
+    await createNewReserve({ body: reserveBody() }, res);
+    expect(res.send).toHaveBeenCalled();
+  });
 
-        Reserve.create.mockResolvedValue({});
-        await createNewReserve(req, res);
-
-        expect(res.send).toHaveBeenCalled();
-      });
-    });
-    describe('And is rejected', () => {
-      test('Then handleError should have been called', async () => {
-        const req = {
-          body: {},
-        };
-        const res = {
-          send: jest.fn(),
-          status: jest.fn(),
-        };
-
-        Reserve.create.mockRejectedValue({});
-        await createNewReserve(req, res);
-
-        expect(handleError).toHaveBeenCalled();
-      });
-    });
+  test('When it rejects, Then handleError sends the error', async () => {
+    const res = makeRes();
+    Reserve.create.mockRejectedValue(new Error('boom'));
+    await createNewReserve({ body: reserveBody() }, res);
+    expect(res.status).toHaveBeenCalledWith(500);
   });
 });
 
 describe('Given a getReserves function', () => {
-  describe('When is invoked', () => {
-    describe('And it gets resolved', () => {
-      test('Then verify should have been called', async () => {
-        const req = {
-          body: {},
-          query: { reserveId: '' },
-          headers: { authorization: '' },
-        };
-        const res = {
-          send: jest.fn(),
-          status: jest.fn(),
-        };
-        Reserve.findById.mockResolvedValue({});
-        await getReserves(req, res);
+  test('When it resolves, Then res.send should have been called', async () => {
+    const res = makeRes();
+    Reserve.find.mockResolvedValue({});
+    await getReserves({ body: {}, query: { reserveId: '' } }, res);
+    expect(res.send).toHaveBeenCalled();
+  });
 
-        expect(verify).toHaveBeenCalled();
-      });
-      test('Then res.send should have been called', async () => {
-        const req = {
-          body: {},
-          query: { reserveId: '' },
-          headers: { authorization: '' },
-        };
-        const res = {
-          send: jest.fn(),
-          status: jest.fn(),
-        };
-        Reserve.find.mockResolvedValue({});
-        await getReserves(req, res);
-        res.send();
-        expect(res.send).toHaveBeenCalled();
-      });
-    });
-    describe('And is rejected', () => {
-      test('Then handleError should have been called', async () => {
-        const req = {
-          body: {},
-          query: { reserveId: '' },
-          headers: { authorizatoin: '' },
-        };
-        const res = {
-          send: jest.fn(),
-          status: jest.fn(),
-        };
+  test('When authorized, Then verify should have been called', async () => {
+    const res = makeRes();
+    Reserve.find.mockResolvedValue({});
+    getReservesAuthorized(
+      { body: { userEmail: 'a@b.c' }, headers: { authorization: 'token' } },
+      res,
+    );
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(verify).toHaveBeenCalled();
+    expect(res.send).toHaveBeenCalled();
+  });
 
-        Reserve.findById.mockRejectedValue({});
-        await getReserves(req, res);
-
-        expect(handleError).toHaveBeenCalled();
-      });
-    });
+  test('When it rejects, Then handleError sends the error', async () => {
+    const res = makeRes();
+    Reserve.find.mockRejectedValue(new Error('boom'));
+    await getReserves({ body: {}, query: { reserveId: '' } }, res);
+    expect(res.status).toHaveBeenCalledWith(500);
   });
 });
 
 describe('Given a deleteReserve function', () => {
-  describe('When is invoked', () => {
-    describe('And it gets resolved', () => {
-      test('Then req.send should have been called', async () => {
-        const req = {
-          body: {},
-          query: { reserveId: '' },
-        };
-        const res = {
-          send: jest.fn(),
-          status: jest.fn(),
-        };
+  test('When it resolves, Then res.send should have been called', async () => {
+    const res = makeRes();
+    Reserve.findByIdAndDelete.mockResolvedValue({ date: '2026-01-01' });
+    await deleteReserve({ body: { reserveId: '1' }, query: {} }, res);
+    expect(res.send).toHaveBeenCalled();
+  });
 
-        Reserve.findByIdAndDelete.mockResolvedValue({});
-        await deleteReserve(req, res);
-
-        expect(res.send).toHaveBeenCalled();
-      });
-    });
-    describe('And is rejected', () => {
-      test('Then handleError should have been called', async () => {
-        const req = {
-          body: {},
-          query: { reserveId: '' },
-        };
-        const res = {
-          send: jest.fn(),
-          status: jest.fn(),
-        };
-
-        Reserve.findByIdAndDelete.mockRejectedValue({});
-        await deleteReserve(req, res);
-
-        expect(handleError).toHaveBeenCalled();
-      });
-    });
+  test('When it rejects, Then handleError sends the error', async () => {
+    const res = makeRes();
+    Reserve.findByIdAndDelete.mockRejectedValue(new Error('boom'));
+    await deleteReserve({ body: { reserveId: '1' }, query: {} }, res);
+    expect(res.status).toHaveBeenCalledWith(500);
   });
 });
 
-describe('Given a updateReserve function', () => {
-  describe('When is invoked', () => {
-    describe('And resolves', () => {
-      test('Then req.send should have been called', async () => {
-        const req = {
-          body: {},
-          query: { reserveId: '' },
-        };
-        const res = {
-          send: jest.fn(),
-          status: jest.fn(),
-        };
+describe('Given an updateReserve function', () => {
+  test('When it resolves, Then res.send should have been called', async () => {
+    const res = makeRes();
+    Reserve.findByIdAndUpdate.mockResolvedValue({});
+    await updateReserve({ body: { reserveId: '1', date: {} }, query: {} }, res);
+    expect(res.send).toHaveBeenCalled();
+  });
 
-        Reserve.findByIdAndUpdate.mockResolvedValue({});
-        await updateReserve(req, res);
-
-        expect(res.send).toHaveBeenCalled();
-      });
-    });
-    describe('And rejectes', () => {
-      test('Then handleError should have been called', async () => {
-        const req = {
-          body: {},
-          query: { reserveId: '' },
-        };
-        const res = {
-          send: jest.fn(),
-          status: jest.fn(),
-        };
-
-        Reserve.findByIdAndUpdate.mockRejectedValue({});
-        await updateReserve(req, res);
-
-        expect(handleError).toHaveBeenCalled();
-      });
-    });
+  test('When it rejects, Then handleError sends the error', async () => {
+    const res = makeRes();
+    Reserve.findByIdAndUpdate.mockRejectedValue(new Error('boom'));
+    await updateReserve({ body: { reserveId: '1', date: {} }, query: {} }, res);
+    expect(res.status).toHaveBeenCalledWith(500);
   });
 });

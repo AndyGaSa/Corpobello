@@ -36,12 +36,18 @@ export default function Signup({ username }) {
     setPasswordLegend(passOk ? '' : 'La contraseña debe tener al menos 6 caracteres');
     if (!nameOk || !mailOk || !passOk) return;
     try {
-      await axios.post('/api/signup', { name: name.trim(), email: mailTitle.trim().toLowerCase(), password });
+      await axios.post('/api/signup', {
+        name: name.trim(),
+        email: mailTitle.trim().toLowerCase(),
+        password,
+      });
       await axios.post('/api/userHandler', { email: mailTitle.trim().toLowerCase(), password });
       setErrorStatus('');
       router.push('/');
     } catch {
-      setErrorStatus('Ya existe un usuario con este mail o no se pudo registrar. Inténtalo de nuevo.');
+      setErrorStatus(
+        'Ya existe un usuario con este mail o no se pudo registrar. Inténtalo de nuevo.',
+      );
     }
   }
   return (
@@ -52,16 +58,10 @@ export default function Signup({ username }) {
           name="description"
           content="Tu centro de estetica y peluqueria de confianza en Badalona"
         />
-        <link
-          rel="icon"
-          href="/static/images/favicon-96x96.png"
-        />
+        <link rel="icon" href="/static/images/favicon-96x96.png" />
         <meta charset="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1"
-        />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
           name="keywords"
           content="Estetica Belleza Peluqueria Salon Masajes Masaje Spa Badalona"
@@ -84,7 +84,11 @@ export default function Signup({ username }) {
               <TextField
                 autoComplete="name"
                 className={styles.loginInput}
-                onChange={(event) => { setName(event.target.value); setNameErrorTitle(false); setNameLegend(''); }}
+                onChange={(event) => {
+                  setName(event.target.value);
+                  setNameErrorTitle(false);
+                  setNameLegend('');
+                }}
                 autoFocus
                 error={nameErrorTitle}
                 label="Nombre y Apellidos"
@@ -92,9 +96,15 @@ export default function Signup({ username }) {
                 variant="outlined"
               />
               <TextField
-                autoComplete="email" type="email" inputMode="email"
+                autoComplete="email"
+                type="email"
+                inputMode="email"
                 className={styles.loginInput}
-                onChange={(event) => { setMailTitle(event.target.value); setMailErrorTitle(false); setMailLegend(''); }}
+                onChange={(event) => {
+                  setMailTitle(event.target.value);
+                  setMailErrorTitle(false);
+                  setMailLegend('');
+                }}
                 error={mailErrorTitle}
                 label="E-mail"
                 helperText={mailLegend}
@@ -103,7 +113,11 @@ export default function Signup({ username }) {
               <TextField
                 autoComplete="new-password"
                 className={styles.loginInput}
-                onChange={(event) => { setPassword(event.target.value); setPasswordErrorTitle(false); setPasswordLegend(''); }}
+                onChange={(event) => {
+                  setPassword(event.target.value);
+                  setPasswordErrorTitle(false);
+                  setPasswordLegend('');
+                }}
                 error={errorTitle}
                 label="Contraseña"
                 type="password"

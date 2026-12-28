@@ -52,9 +52,7 @@ export default function UserForm({ user, reserves }) {
     }
   }
   const descriptionPlaceholder =
-    user && user?.description?.length > 0
-      ? user?.description
-      : 'Comentanos aqui lo que necesites!';
+    user && user?.description?.length > 0 ? user?.description : 'Comentanos aqui lo que necesites!';
   const RadioHandleChange = (event) => {
     setRadioValue(event.target.value);
     if (event.target.value.length < 1) {
@@ -104,11 +102,7 @@ export default function UserForm({ user, reserves }) {
       await axios.delete('/api/reserveHandler', {
         data: { reserveId },
       });
-      Notiflix.Report.success(
-        'Guardado!',
-        'Se ha borrado la reserva con exito!',
-        'Genial!'
-      );
+      Notiflix.Report.success('Guardado!', 'Se ha borrado la reserva con exito!', 'Genial!');
       router.reload(window.location.pathname);
     } catch (error) {
       Notiflix.Report.failure('Error!', { error }, 'Ok');
@@ -138,11 +132,7 @@ export default function UserForm({ user, reserves }) {
             image: profileImg,
             description,
           });
-          Notiflix.Report.success(
-            'Guardado!',
-            'Se han guardado tus cambios con exito!',
-            'Genial!'
-          );
+          Notiflix.Report.success('Guardado!', 'Se han guardado tus cambios con exito!', 'Genial!');
         }
       } catch (error) {
         Notiflix.Report.failure('Error!', { error }, 'Ok');
@@ -153,11 +143,7 @@ export default function UserForm({ user, reserves }) {
     <>
       <div className={styles.PortraitImg}>
         <div className="UserAvatarDiv">
-          <Avatar
-            alt="User Profile Pic"
-            src={profileImg}
-            className={styles.UserAvatarImg}
-          />
+          <Avatar alt="User Profile Pic" src={profileImg} className={styles.UserAvatarImg} />
           <div />
           <label htmlFor="icon-button-file" className={styles.editIconDiv}>
             <input
@@ -167,11 +153,7 @@ export default function UserForm({ user, reserves }) {
               id="icon-button-file"
               type="file"
             />
-            <IconButton
-              aria-label="upload picture"
-              className={styles.iconButton}
-              component="span"
-            >
+            <IconButton aria-label="upload picture" className={styles.iconButton} component="span">
               <EditIcon style={{ color: 'white' }} />
             </IconButton>
           </label>
@@ -185,9 +167,7 @@ export default function UserForm({ user, reserves }) {
               setUserTitle(event.target.value);
               if (userTitle.length > 30) {
                 setErrorTitle(true);
-                setLegend(
-                  'El campo nombre no puede ser mas grande de 30 caracteres'
-                );
+                setLegend('El campo nombre no puede ser mas grande de 30 caracteres');
               } else {
                 setErrorTitle(false);
                 setLegend('');
@@ -205,9 +185,7 @@ export default function UserForm({ user, reserves }) {
               setMailTitle(event.target.value);
               if (mailTitle.length > 30) {
                 setMailErrorTitle(true);
-                setMailLegend(
-                  'El campo email no puede ser mas largo de 30 caracteres'
-                );
+                setMailLegend('El campo email no puede ser mas largo de 30 caracteres');
               } else {
                 setMailErrorTitle(false);
                 setMailLegend('');
@@ -303,7 +281,9 @@ export default function UserForm({ user, reserves }) {
                     <h4>Dia: {reserve.date.day}</h4>
                     <h4>Hora: {reserve.date.hour}</h4>
                     <p>Personal : {reserve.personal}</p>
-                    <Link href="/admin" onClick={() => deleteReserve(reserve._id)}>ELIMINAR RESERVA</Link>
+                    <Link href="/admin" onClick={() => deleteReserve(reserve._id)}>
+                      ELIMINAR RESERVA
+                    </Link>
                   </div>
                 </li>
               ))}

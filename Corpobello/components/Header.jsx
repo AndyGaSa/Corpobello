@@ -34,38 +34,65 @@ export default function Header({ username }) {
           <Image src={bigLogoCb} className="logo" alt="Corpobello" priority />
         </Link>
         {LINKS.map(([href, label]) => (
-          <Link key={href} href={href} className={linkClass(href)} aria-current={isActive(href) ? 'page' : undefined}>
+          <Link
+            key={href}
+            href={href}
+            className={linkClass(href)}
+            aria-current={isActive(href) ? 'page' : undefined}
+          >
             {label}
           </Link>
         ))}
-        <Link href={userHref} className={linkClass(userHref)}>{userLabel}</Link>
+        <Link href={userHref} className={linkClass(userHref)}>
+          {userLabel}
+        </Link>
       </nav>
       <nav className={pink ? 'mobile-menuPink' : 'mobile-menu'} aria-label="Principal móvil">
         <Link href="/" aria-label="Corpobello - Inicio">
-          <Image src={bigLogoCb} className="logo" height={36} width={400} alt="Corpobello" priority />
+          <Image
+            src={bigLogoCb}
+            className="logo"
+            height={36}
+            width={400}
+            alt="Corpobello"
+            priority
+          />
         </Link>
         <input
           type="checkbox"
-          id="checkbox" key={pathname}
+          id="checkbox"
+          key={pathname}
           className="mobile-menu__checkbox"
           checked={menuOpen}
           onChange={(e) => setMenuOpen(e.target.checked)}
           aria-label="Abrir menú"
         />
-        <label htmlFor="checkbox" className="mobile-menu__btn" aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}>
+        <label
+          htmlFor="checkbox"
+          className="mobile-menu__btn"
+          aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+        >
           <div className="mobile-menu__icon" />
         </label>
         <div className="mobile-menu__container">
           <div className="mobile-menu__list">
             {LINKS.map(([href, label]) => (
               <div className="mobile-menu__item" key={href}>
-                <Link href={href} className={mobileLinkClass(href)} onClick={() => setMenuOpen(false)}>
+                <Link
+                  href={href}
+                  className={mobileLinkClass(href)}
+                  onClick={() => setMenuOpen(false)}
+                >
                   {label}
                 </Link>
               </div>
             ))}
             <div className="mobile-menu__item">
-              <Link href={userHref} className={mobileLinkClass(userHref)} onClick={() => setMenuOpen(false)}>
+              <Link
+                href={userHref}
+                className={mobileLinkClass(userHref)}
+                onClick={() => setMenuOpen(false)}
+              >
                 {userLabel}
               </Link>
             </div>

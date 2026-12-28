@@ -19,27 +19,27 @@ export default function Admin({ username, reserves, events }) {
   async function deleteReserve(reserveId) {
     try {
       await axios.delete('/api/reserveHandler', { data: { reserveId } });
-      Notiflix.Report.success(
-        'Guardado!',
-        'Se ha borrado la reserva con exito!',
-        'Genial!'
-      );
+      Notiflix.Report.success('Guardado!', 'Se ha borrado la reserva con exito!', 'Genial!');
       router.reload(window.location.pathname);
     } catch (error) {
-      Notiflix.Report.failure('Error!', 'No se pudo completar la acción. Inténtalo de nuevo.', 'Ok');
+      Notiflix.Report.failure(
+        'Error!',
+        'No se pudo completar la acción. Inténtalo de nuevo.',
+        'Ok',
+      );
     }
   }
   async function deleteEvent(eventId) {
     try {
       await axios.delete('/api/eventsHandler', { data: { eventId } });
-      Notiflix.Report.success(
-        'Guardado!',
-        'Se ha borrado el evento con exito!',
-        'Genial!'
-      );
+      Notiflix.Report.success('Guardado!', 'Se ha borrado el evento con exito!', 'Genial!');
       router.reload(window.location.pathname);
     } catch (error) {
-      Notiflix.Report.failure('Error!', 'No se pudo completar la acción. Inténtalo de nuevo.', 'Ok');
+      Notiflix.Report.failure(
+        'Error!',
+        'No se pudo completar la acción. Inténtalo de nuevo.',
+        'Ok',
+      );
     }
   }
   return (
@@ -50,16 +50,10 @@ export default function Admin({ username, reserves, events }) {
           name="description"
           content="Tu centro de estetica y peluqueria de confianza en Badalona"
         />
-        <link
-          rel="icon"
-          href="/static/images/favicon-96x96.png"
-        />
+        <link rel="icon" href="/static/images/favicon-96x96.png" />
         <meta charset="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1"
-        />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
           name="keywords"
           content="Estetica Belleza Peluqueria Salon Masajes Masaje Spa Badalona"
@@ -87,7 +81,9 @@ export default function Admin({ username, reserves, events }) {
                   <h4>Dia: {reserve.date.day}</h4>
                   <h4>Hora: {reserve.date.hour}</h4>
                   <p>Personal : {reserve.personal}</p>
-                  <Link href="/admin" onClick={() => deleteReserve(reserve._id)}>ELIMINAR RESERVA</Link>
+                  <Link href="/admin" onClick={() => deleteReserve(reserve._id)}>
+                    ELIMINAR RESERVA
+                  </Link>
                 </div>
               </li>
             ))}
@@ -102,7 +98,9 @@ export default function Admin({ username, reserves, events }) {
                   <h3>{event.title.toUpperCase()}</h3>
                   <h4>{event.date}</h4>
                   <p>{event.description}</p>
-                  <Link href="/admin" onClick={() => deleteEvent(event._id)}>ELIMINAR EVENTO</Link>
+                  <Link href="/admin" onClick={() => deleteEvent(event._id)}>
+                    ELIMINAR EVENTO
+                  </Link>
                 </div>
               </li>
             ))}

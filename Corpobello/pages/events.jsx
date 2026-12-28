@@ -17,16 +17,10 @@ export default function Events({ username, events }) {
           name="description"
           content="Tu centro de estetica y peluqueria de confianza en Badalona"
         />
-        <link
-          rel="icon"
-          href="/static/images/favicon-96x96.png"
-        />
+        <link rel="icon" href="/static/images/favicon-96x96.png" />
         <meta charset="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1"
-        />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
           name="keywords"
           content="Estetica Belleza Peluqueria Salon Masajes Masaje Spa Badalona"
@@ -48,7 +42,13 @@ export default function Events({ username, events }) {
               <li key={event.title} className={stylesHome.serviceCardOne}>
                 <div>
                   <h3>{event.title.toUpperCase()}</h3>
-                  <h4>{new Date(`${event.date}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</h4>
+                  <h4>
+                    {new Date(`${event.date}T12:00:00`).toLocaleDateString('es-ES', {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                    })}
+                  </h4>
                   <p>{event.description}</p>
                   <Link href="/reserves"> RESERVA TU PLAZA</Link>
                 </div>

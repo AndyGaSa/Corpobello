@@ -18,19 +18,27 @@ export default function Reserves() {
   const [name, setName] = useState('');
   const [tel, setTel] = useState(0);
   const [email, setEmail] = useState('');
-  const [currentDay, setCurrentDay] = useState(
-    moment(new Date()).format('YYYY-MM-DD')
-  );
+  const [currentDay, setCurrentDay] = useState(moment(new Date()).format('YYYY-MM-DD'));
   const [service, setService] = useState('');
   const [personal, setPersonal] = useState('');
-  const screenIsBig = ['xxl','xl','lg','md'].includes(colSize);
+  const screenIsBig = ['xxl', 'xl', 'lg', 'md'].includes(colSize);
   const [selectedHour, setSelectedHour] = useState('08');
   const [selectedMinutes, setSelectedMinutes] = useState('00');
   const reservesRaw = useSelector((store) => store.reserves);
   const reserves = Array.isArray(reservesRaw) ? reservesRaw : [];
   async function sendReserve() {
-    if (!name.trim() || !tel || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !service || !personal) {
-      Notiflix.Report.warning('Faltan datos', 'Completa nombre, teléfono, e-mail válido, servicio y personal antes de reservar.', 'Entendido');
+    if (
+      !name.trim() ||
+      !tel ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      !service ||
+      !personal
+    ) {
+      Notiflix.Report.warning(
+        'Faltan datos',
+        'Completa nombre, teléfono, e-mail válido, servicio y personal antes de reservar.',
+        'Entendido',
+      );
       return;
     }
     try {
@@ -51,12 +59,20 @@ export default function Reserves() {
         personal,
       });
       if (session.demo) {
-        Notiflix.Report.success('¡Reserva registrada!', 'Modo demostración: tu reserva ha quedado guardada sin pago.', 'Genial!');
+        Notiflix.Report.success(
+          '¡Reserva registrada!',
+          'Modo demostración: tu reserva ha quedado guardada sin pago.',
+          'Genial!',
+        );
         return;
       }
       window.location.href = session.url;
     } catch (error) {
-      Notiflix.Report.failure('Error!', 'No se pudo completar la reserva. Inténtalo de nuevo.', 'Ok');
+      Notiflix.Report.failure(
+        'Error!',
+        'No se pudo completar la reserva. Inténtalo de nuevo.',
+        'Ok',
+      );
     }
   }
   function onServiceChange(value) {
@@ -77,17 +93,11 @@ export default function Reserves() {
     return [...range(0, 8), ...range(14, 15), ...range(21, 24)];
   }
   function disabledMinutes(h) {
-    const todayReserves = reserves?.find(
-      (reserve) => reserve?.day === currentDay
-    );
-    const todayHours = todayReserves?.hoursAndMinutes?.map((hours) =>
-      Object?.entries(hours)
-    );
+    const todayReserves = reserves?.find((reserve) => reserve?.day === currentDay);
+    const todayHours = todayReserves?.hoursAndMinutes?.map((hours) => Object?.entries(hours));
     const todayBlockedHours = todayHours?.filter((hour) => +hour[0][0] === h);
     let todayBlockedMinutes = todayBlockedHours?.map((mins) => mins[0][1][0]);
-    const todayBlockedMinutes2 = todayBlockedHours?.map(
-      (mins) => mins[0][1][1]
-    );
+    const todayBlockedMinutes2 = todayBlockedHours?.map((mins) => mins[0][1][1]);
     if (todayBlockedMinutes2?.length === 1) {
       todayBlockedMinutes = todayBlockedMinutes.concat(todayBlockedMinutes2);
     }
@@ -111,7 +121,9 @@ export default function Reserves() {
   function getAndSetReserves() {
     dispatch(loadReserves());
   }
-  const disabledDates = reserves.filter((reserve) => reserve.freeTime < 1).map((reserve) => reserve.day);
+  const disabledDates = reserves
+    .filter((reserve) => reserve.freeTime < 1)
+    .map((reserve) => reserve.day);
   useEffect(() => {
     getAndSetReserves();
   }, []);
@@ -132,7 +144,8 @@ export default function Reserves() {
             <Form.Item name="nombre" rules={[{ required: true }]}>
               <Input
                 className={styles.ReserveInput}
-                placeholder="Nombre y Apellidos" autoComplete="name"
+                placeholder="Nombre y Apellidos"
+                autoComplete="name"
                 onChange={(event) => setName(event.target.value)}
               />
             </Form.Item>
@@ -140,14 +153,18 @@ export default function Reserves() {
               <Input
                 type="number"
                 className={styles.ReserveInput}
-                placeholder="Teléfono" inputMode="tel" autoComplete="tel"
+                placeholder="Teléfono"
+                inputMode="tel"
+                autoComplete="tel"
                 onChange={(event) => setTel(event.target.value)}
               />
             </Form.Item>
             <Form.Item name="email" rules={[{ required: true }]}>
               <Input
                 className={styles.ReserveInput}
-                placeholder="E-mail" type="email" autoComplete="email"
+                placeholder="E-mail"
+                type="email"
+                autoComplete="email"
                 onChange={(event) => setEmail(event.target.value)}
               />
             </Form.Item>
@@ -187,11 +204,7 @@ export default function Reserves() {
               hideDisabledOptions
             />
             <Form.Item>
-              <Button
-                className={styles.ReserveButton}
-                type="primary"
-                onClick={() => sendReserve()}
-              >
+              <Button className={styles.ReserveButton} type="primary" onClick={() => sendReserve()}>
                 RESERVAR
               </Button>
             </Form.Item>

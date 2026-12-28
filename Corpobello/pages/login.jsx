@@ -23,7 +23,7 @@ export default function Login({ username }) {
       Notiflix.Report.info(
         'Hola!',
         'Parece que has intentado acceder a la pagina perfil sin estar logeado.\n\rLogeate primero para poder acceder a tu perfil!',
-        'Entendido'
+        'Entendido',
       );
     }
   }, [router.query.redirect]);
@@ -44,7 +44,9 @@ export default function Login({ username }) {
       setErrorStatus('');
       router.push('/');
     } catch (error) {
-      setErrorStatus(error?.response?.data?.message || 'No se pudo iniciar sesión. Inténtalo de nuevo.');
+      setErrorStatus(
+        error?.response?.data?.message || 'No se pudo iniciar sesión. Inténtalo de nuevo.',
+      );
     }
   }
   return (
@@ -55,16 +57,10 @@ export default function Login({ username }) {
           name="description"
           content="Tu centro de estetica y peluqueria de confianza en Badalona"
         />
-        <link
-          rel="icon"
-          href="/static/images/favicon-96x96.png"
-        />
+        <link rel="icon" href="/static/images/favicon-96x96.png" />
         <meta charset="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1"
-        />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
           name="keywords"
           content="Estetica Belleza Peluqueria Salon Masajes Masaje Spa Badalona"
@@ -85,9 +81,15 @@ export default function Login({ username }) {
             </h1>
             <form className={styles.form} onSubmit={handleSubmit} noValidate>
               <TextField
-                autoComplete="email" type="email" inputMode="email"
+                autoComplete="email"
+                type="email"
+                inputMode="email"
                 className={styles.loginInput}
-                onChange={(event) => { setMailTitle(event.target.value); setMailErrorTitle(false); setMailLegend(''); }}
+                onChange={(event) => {
+                  setMailTitle(event.target.value);
+                  setMailErrorTitle(false);
+                  setMailLegend('');
+                }}
                 autoFocus
                 error={mailErrorTitle}
                 label="E-mail"
@@ -97,7 +99,11 @@ export default function Login({ username }) {
               <TextField
                 autoComplete="current-password"
                 className={styles.loginInput}
-                onChange={(event) => { setPassword(event.target.value); setPasswordErrorTitle(false); setPasswordLegend(''); }}
+                onChange={(event) => {
+                  setPassword(event.target.value);
+                  setPasswordErrorTitle(false);
+                  setPasswordLegend('');
+                }}
                 error={errorTitle}
                 label="Contraseña"
                 type="password"

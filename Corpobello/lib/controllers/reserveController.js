@@ -43,7 +43,7 @@ export async function createNewReserve({ body }, res) {
             hoursAndMinutes: hoursArray,
           },
           freeTime: freeTimeRes,
-        }
+        },
       );
     }
     res.send(creation);
@@ -78,23 +78,19 @@ export async function getCalendar(req, res) {
 export function getReservesAuthorized(req, res) {
   const { userEmail } = req.body;
   const { authorization } = req.headers;
-  verify(
-    authorization,
-    process.env.NEXT_PUBLIC_JWT_SECRET,
-    async (err, decoded) => {
-      try {
-        if (!err && decoded) {
-          const foundReserve = await Reserve.find({ email: userEmail });
-          res.send(foundReserve);
-          return res.status(200);
-        }
-        res.status(500).json({ message: 'Sorry you are not authenticated' });
-        return new Error('Bad authentication');
-      } catch (error) {
-        return handleError(error, res);
+  verify(authorization, process.env.NEXT_PUBLIC_JWT_SECRET, async (err, decoded) => {
+    try {
+      if (!err && decoded) {
+        const foundReserve = await Reserve.find({ email: userEmail });
+        res.send(foundReserve);
+        return res.status(200);
       }
+      res.status(500).json({ message: 'Sorry you are not authenticated' });
+      return new Error('Bad authentication');
+    } catch (error) {
+      return handleError(error, res);
     }
-  );
+  });
 }
 
 export async function deleteReserve(req, res) {
@@ -115,7 +111,7 @@ export async function updateReserve(req, res) {
     const updatedUser = await Reserve.findByIdAndUpdate(
       reserveId,
       { date: dataToUpdate },
-      { new: true }
+      { new: true },
     );
     res.send(updatedUser);
     res.status(200);

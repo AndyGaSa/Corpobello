@@ -10,7 +10,8 @@ const event = new Schema({
   },
   img: {
     type: String,
-    default: 'https://uploads-ssl.webflow.com/5bc989248743153705f137da/60421d4173860c79a4393753_massage__pain_01.jpg',
+    default:
+      'https://uploads-ssl.webflow.com/5bc989248743153705f137da/60421d4173860c79a4393753_massage__pain_01.jpg',
   },
   description: {
     type: String,
