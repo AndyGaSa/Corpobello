@@ -1,5 +1,6 @@
 import { PropTypes } from 'prop-types';
 import axios from 'axios';
+import { safeGet, demoEvents } from '../lib/demoData';
 import React from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
@@ -12,12 +13,18 @@ export default function Events({ username, events }) {
     <>
       <Head>
         <title>Corpobello - Eventos</title>
-        <meta name="description" content="Tu centro de estetica y peluqueria de confianza en Badalona" />
-        <link rel="icon" href="https://i.ibb.co/3Ryht66/Corpobello-Logo-Corto.png" />
+        <meta
+          name="description"
+          content="Tu centro de estetica y peluqueria de confianza en Badalona"
+        />
+        <link rel="icon" href="/static/images/favicon-96x96.png" />
         <meta charset="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-        <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
-        <meta name="keywords" content="Estetica Belleza Peluqueria Salon Masajes Masaje Spa Badalona" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+          name="keywords"
+          content="Estetica Belleza Peluqueria Salon Masajes Masaje Spa Badalona"
+        />
 
         <link rel="manifest" href="/manifest.webmanifest" />
 
@@ -35,30 +42,34 @@ export default function Events({ username, events }) {
               <li key={event.title} className={stylesHome.serviceCardOne}>
                 <div>
                   <h3>{event.title.toUpperCase()}</h3>
-                  <h4>{event.date}</h4>
-                  <p>
-                    {event.description}
-                  </p>
-                  <Link href="/events">
-                    <a href="replace"> CUENTAME MAS</a>
-                  </Link>
+                  <h4>
+                    {new Date(`${event.date}T12:00:00`).toLocaleDateString('es-ES', {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                    })}
+                  </h4>
+                  <p>{event.description}</p>
+                  <Link href="/reserves"> RESERVA TU PLAZA</Link>
                 </div>
               </li>
             ))}
           </ul>
         </section>
-
       </main>
     </>
   );
 }
 
 export async function getServerSideProps({ req }) {
-  const { data } = await axios.get('http://localhost:3000/api/eventsHandler');
+  const baseUrl = process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : 'http://localhost:3000';
+  const events = { data: await safeGet(axios, `${baseUrl}/api/eventsHandler`, demoEvents) };
   return {
     props: {
       username: req.cookies.username || 'undefined',
-      events: data,
+      events: events.data,
     },
   };
 }

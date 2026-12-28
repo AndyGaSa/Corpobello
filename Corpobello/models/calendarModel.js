@@ -7,9 +7,11 @@ const calendar = new Schema({
     type: String,
     required: true,
   },
-  hoursAndMinutes: [{
-    type: Object,
-  }],
+  hoursAndMinutes: [
+    {
+      type: Object,
+    },
+  ],
   freeTime: {
     type: Number,
     required: true,

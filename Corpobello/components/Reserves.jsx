@@ -1,13 +1,12 @@
 import { PropTypes } from 'prop-types';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { loadStripe } from '@stripe/stripe-js';
-import { createCheckoutSession } from 'next-stripe/client';
 import Notiflix from 'notiflix';
 import { useDispatch, useSelector } from 'react-redux';
 import useMediaQuery from 'use-media-antd-query';
 import { Form, Input, Button, Select, Calendar, TimePicker } from 'antd';
 import moment from 'moment-business-days';
+import dayjs from 'dayjs';
 import loadReserves from '../redux/actions/loadReserves';
 import styles from '../styles/Reserve.module.css';
 
@@ -19,32 +18,35 @@ export default function Reserves() {
   const [name, setName] = useState('');
   const [tel, setTel] = useState(0);
   const [email, setEmail] = useState('');
-  const [currentDay, setCurrentDay] = useState(
-    moment(new Date()).format('YYYY-MM-DD')
-  );
-  const [disabledDates, setDisabledDates] = useState([]);
+  const [currentDay, setCurrentDay] = useState(moment(new Date()).format('YYYY-MM-DD'));
   const [service, setService] = useState('');
   const [personal, setPersonal] = useState('');
-  const [screenIsBig, setScreenSize] = useState(true);
-  const [selectedHour, setSelectedHour] = useState('');
-  const [selectedMinutes, setSelectedMinutes] = useState('');
-  const reserves = useSelector((store) => store.reserves);
+  const screenIsBig = ['xxl', 'xl', 'lg', 'md'].includes(colSize);
+  const [selectedHour, setSelectedHour] = useState('08');
+  const [selectedMinutes, setSelectedMinutes] = useState('00');
+  const reservesRaw = useSelector((store) => store.reserves);
+  const reserves = Array.isArray(reservesRaw) ? reservesRaw : [];
   async function sendReserve() {
+    if (
+      !name.trim() ||
+      !tel ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      !service ||
+      !personal
+    ) {
+      Notiflix.Report.warning(
+        'Faltan datos',
+        'Completa nombre, teléfono, e-mail válido, servicio y personal antes de reservar.',
+        'Entendido',
+      );
+      return;
+    }
     try {
-      const session = await createCheckoutSession({
+      const { data: session } = await axios.post('/api/stripe/checkout', {
         success_url: window.location.href,
         cancel_url: window.location.href,
-        line_items: [{ price: 'price_1JZuJhFXhsus6ZXxbXMOeKsX', quantity: 1 }],
-        payment_method_types: ['card'],
-        mode: 'payment',
       });
-      const stripe = await loadStripe(
-        process.env.NEXT_PUBLIC_STRIPE_PUBLIC_KEY
-      );
-      if (stripe) {
-        stripe.redirectToCheckout({ sessionId: session.id });
-      }
-      await axios.post('http://localhost:3000/api/reserveHandler', {
+      await axios.post('/api/reserveHandler', {
         name,
         date: {
           day: currentDay,
@@ -56,13 +58,21 @@ export default function Reserves() {
         service,
         personal,
       });
-      Notiflix.Report.success(
-        'Genial!',
-        'Se ha hecho tu reserva con exito!',
-        'Ok'
-      );
+      if (session.demo) {
+        Notiflix.Report.success(
+          '¡Reserva registrada!',
+          'Modo demostración: tu reserva ha quedado guardada sin pago.',
+          'Genial!',
+        );
+        return;
+      }
+      window.location.href = session.url;
     } catch (error) {
-      Notiflix.Report.failure('Error!', { error }, 'Ok');
+      Notiflix.Report.failure(
+        'Error!',
+        'No se pudo completar la reserva. Inténtalo de nuevo.',
+        'Ok',
+      );
     }
   }
   function onServiceChange(value) {
@@ -80,74 +90,49 @@ export default function Reserves() {
   }
 
   function disabledHours() {
-    return range(0, 8) + range(14, 15) + range(21, 24);
+    return [...range(0, 8), ...range(14, 15), ...range(21, 24)];
   }
   function disabledMinutes(h) {
-    const todayReserves = reserves?.find(
-      (reserve) => reserve?.day === currentDay
-    );
-    const todayHours = todayReserves?.hoursAndMinutes?.map((hours) =>
-      Object?.entries(hours)
-    );
+    const todayReserves = reserves?.find((reserve) => reserve?.day === currentDay);
+    const todayHours = todayReserves?.hoursAndMinutes?.map((hours) => Object?.entries(hours));
     const todayBlockedHours = todayHours?.filter((hour) => +hour[0][0] === h);
     let todayBlockedMinutes = todayBlockedHours?.map((mins) => mins[0][1][0]);
-    const todayBlockedMinutes2 = todayBlockedHours?.map(
-      (mins) => mins[0][1][1]
-    );
+    const todayBlockedMinutes2 = todayBlockedHours?.map((mins) => mins[0][1][1]);
     if (todayBlockedMinutes2?.length === 1) {
       todayBlockedMinutes = todayBlockedMinutes.concat(todayBlockedMinutes2);
     }
     if (h === 13) {
       todayBlockedMinutes?.push(30);
-      return todayBlockedMinutes;
+      return todayBlockedMinutes || [30];
     }
-    return todayBlockedMinutes;
+    return todayBlockedMinutes || [];
   }
   function onPanelChange(value) {
     setCurrentDay(value.format().substring(0, 10));
   }
   function disabledDate(current) {
-    if (disabledDates?.length > 0) {
-      return disabledDates?.find(
-        (date) =>
-          date === moment(current).format('YYYY-MM-DD') ||
-          !moment(current.format('YYYY-MM-DD'), 'YYYY-MM-DD').isBusinessDay() ||
-          current.isBefore(moment())
-      );
-    }
+    const day = current.format('YYYY-MM-DD');
     return (
-      !moment(current.format('YYYY-MM-DD'), 'YYYY-MM-DD').isBusinessDay() ||
-      current.isBefore(moment())
+      disabledDates?.includes(day) ||
+      !moment(day, 'YYYY-MM-DD').isBusinessDay() ||
+      current.isBefore(dayjs().startOf('day'))
     );
   }
   function getAndSetReserves() {
     dispatch(loadReserves());
   }
-  useEffect(() => {
-    if (reserves.length > 0) {
-      let reservesDate = reserves.filter((reserve) => reserve.freeTime < 1);
-      reservesDate = reservesDate.map((reserve) => reserve.day);
-      setDisabledDates(reservesDate);
-    }
-  }, [reserves]);
+  const disabledDates = reserves
+    .filter((reserve) => reserve.freeTime < 1)
+    .map((reserve) => reserve.day);
   useEffect(() => {
     getAndSetReserves();
   }, []);
-  useEffect(() => {
-    setScreenSize(
-      colSize === 'xxl' ||
-        colSize === 'xl' ||
-        colSize === 'lg' ||
-        colSize === 'md'
-    );
-  }, [colSize]);
   return (
     <section className={styles.ReservesBg}>
       <div className={styles.Reserves}>
         <div className={styles.ReservesCalendar}>
           <Calendar
             fullscreen={screenIsBig}
-            locale="es_ES"
             className={styles.Calendar}
             onSelect={(value) => onPanelChange(value)}
             disabledDate={(current) => disabledDate(current)}
@@ -160,6 +145,7 @@ export default function Reserves() {
               <Input
                 className={styles.ReserveInput}
                 placeholder="Nombre y Apellidos"
+                autoComplete="name"
                 onChange={(event) => setName(event.target.value)}
               />
             </Form.Item>
@@ -168,6 +154,8 @@ export default function Reserves() {
                 type="number"
                 className={styles.ReserveInput}
                 placeholder="Teléfono"
+                inputMode="tel"
+                autoComplete="tel"
                 onChange={(event) => setTel(event.target.value)}
               />
             </Form.Item>
@@ -175,6 +163,8 @@ export default function Reserves() {
               <Input
                 className={styles.ReserveInput}
                 placeholder="E-mail"
+                type="email"
+                autoComplete="email"
                 onChange={(event) => setEmail(event.target.value)}
               />
             </Form.Item>
@@ -201,10 +191,10 @@ export default function Reserves() {
             </Form.Item>
             <TimePicker
               format="HH:mm"
-              defaultValue={moment('08:00', 'HH:mm')}
+              defaultValue={dayjs().hour(8).minute(0).second(0)}
               showNow={false}
               onSelect={(value) => {
-                const timeString = moment(value).format('HH:mm');
+                const timeString = value.format('HH:mm');
                 setSelectedHour(timeString.substring(0, 2));
                 setSelectedMinutes(timeString.substring(3, 5));
               }}
@@ -214,11 +204,7 @@ export default function Reserves() {
               hideDisabledOptions
             />
             <Form.Item>
-              <Button
-                className={styles.ReserveButton}
-                type="primary"
-                onClick={() => sendReserve()}
-              >
+              <Button className={styles.ReserveButton} type="primary" onClick={() => sendReserve()}>
                 RESERVAR
               </Button>
             </Form.Item>

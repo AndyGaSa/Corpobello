@@ -1,59 +1,60 @@
-.portraitDiv{
-    background: url(https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?ixid=MnwxMjA3fDB8MHxzZWFyY2h8OXx8cGxhbnRzJTIwd2FsbHBhcGVyfGVufDB8fDB8fA%3D%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60);
-    width: 100%;
-    height: 30vh;
-    background-repeat: no-repeat;
-    background-size: cover;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    
+.portraitDiv {
+  background-color: #7a4a52;
+  background-blend-mode: multiply;
+  background: url(https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?ixid=MnwxMjA3fDB8MHxzZWFyY2h8OXx8cGxhbnRzJTIwd2FsbHBhcGVyfGVufDB8fDB8fA%3D%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60);
+  width: 100%;
+  height: 30vh;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
-.portraitDiv > h3{
-    font-size: 2vw;
-    color: white;
+.portraitDiv > h3 {
+  font-size: 2vw;
+  color: white;
 }
-.portraitDiv > h2{
-    font-size: 4vw;
-    color: white;
-    text-align: center;
+.portraitDiv > h2 {
+  font-size: 4vw;
+  color: white;
+  text-align: center;
 }
 @media (max-width: 1500px) {
-    .portraitDiv > h3{
-        font-size: 2.5vw;
-    }
-    .portraitDiv > h2{
-        font-size: 4.5vw;
-    }
+  .portraitDiv > h3 {
+    font-size: 2.5vw;
+  }
+  .portraitDiv > h2 {
+    font-size: 4.5vw;
+  }
 }
 @media (max-width: 900px) {
-    .portraitDiv > h3{
-        font-size: 5vw;
-    }
-    .portraitDiv > h2{
-        font-size: 8vw;
-    }
+  .portraitDiv > h3 {
+    font-size: 5vw;
+  }
+  .portraitDiv > h2 {
+    font-size: 8vw;
+  }
 }
-.ourServices{
-    padding-top: 2vh;
-    background-color: rgba(211, 211, 211, 0.13);
-    color: black;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-    text-align: center;
-    min-height: 57vh;
-    letter-spacing: 0.2em;
-  }
-  .serviceCardTwo{
-    background-image: url(https://media.giphy.com/media/da6Pwym8AaP5GlQd7W/giphy-downsized-large.gif?cid=ecf05e47iqgqkmttnjxsucq2o5gnyuznbkxcwm63qjesnymy&rid=giphy-downsized-large.gif&ct=g);
-    background-position: center 100%;
-    background-size: cover;
-  }
-  .serviceCardOne{
-    background-image: url(https://media.giphy.com/media/Fbox1ygIqnga5dLinz/giphy-downsized-large.gif?cid=ecf05e477pbvy9wmgoshz2y99ptcbtodbg768v5kgelbrmr8&rid=giphy-downsized-large.gif&ct=g);
-    background-position: center 100%;
-    background-size: cover;
-  }
+.ourServices {
+  padding-top: 2vh;
+  background-color: rgba(211, 211, 211, 0.13);
+  color: black;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  min-height: 57vh;
+  letter-spacing: 0.2em;
+}
+.serviceCardTwo {
+  background-image: url(https://media.giphy.com/media/da6Pwym8AaP5GlQd7W/giphy-downsized-large.gif?cid=ecf05e47iqgqkmttnjxsucq2o5gnyuznbkxcwm63qjesnymy&rid=giphy-downsized-large.gif&ct=g);
+  background-position: center 100%;
+  background-size: cover;
+}
+.serviceCardOne {
+  background-image: url(https://media.giphy.com/media/Fbox1ygIqnga5dLinz/giphy-downsized-large.gif?cid=ecf05e477pbvy9wmgoshz2y99ptcbtodbg768v5kgelbrmr8&rid=giphy-downsized-large.gif&ct=g);
+  background-position: center 100%;
+  background-size: cover;
+}

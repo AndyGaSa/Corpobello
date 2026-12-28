@@ -1,10 +1,13 @@
 import bcrypt from 'bcrypt';
-import cookie from 'cookie';
+import { stringifySetCookie } from 'cookie';
+
+// cookie v2 removed serialize(name, value, options).
+const serializeCookie = (name, value, options) => stringifySetCookie({ name, value, ...options });
 import { sign } from 'jsonwebtoken';
 import User from '../../models/userModel';
 import handleError from '../../utils/handleError';
 
-export async function createNewUser(req, res) {
+async function createNewUser(req, res) {
   const { email } = req.body;
   let newUser;
   try {
@@ -30,7 +33,7 @@ export async function createNewUser(req, res) {
   }
 }
 
-export async function login(req, res) {
+async function login(req, res) {
   if (req.body.password !== undefined) {
     try {
       const { email } = req.body;
@@ -40,40 +43,37 @@ export async function login(req, res) {
         return res.json({ message: 'Este usuario no existe, registrate!' });
       }
       const { _id } = foundUser;
-      bcrypt.compare(
-        req.body.password,
-        foundUser.password,
-        async (err, result) => {
-          if (!err && result) {
-            const data = { sub: _id, email };
-            const jwt = await sign(data, process.env.NEXT_PUBLIC_JWT_SECRET, {
-              expiresIn: '8h',
-            });
-            res.setHeader('Set-Cookie', [
-              cookie.serialize('email', foundUser.email, {
-                httpOnly: true,
-                secure: process.env.NODE_ENV !== 'development',
-                maxAge: 60 * 60 * 60,
-                sameSite: 'strict',
-                path: '/',
-              }),
-              cookie.serialize('username', foundUser.name, {
-                httpOnly: true,
-                secure: process.env.NODE_ENV !== 'development',
-                maxAge: 60 * 60 * 60,
-                sameSite: 'strict',
-                path: '/',
-              }),
-            ]);
-            res.status(200);
-            return res.json({ name: foundUser.name, authToken: jwt });
-          }
+      bcrypt.compare(req.body.password, foundUser.password, async (err, result) => {
+        if (!err && result) {
+          const data = { sub: _id, email };
+          const jwt = await sign(data, process.env.NEXT_PUBLIC_JWT_SECRET, {
+            expiresIn: '8h',
+          });
+          res.setHeader('Set-Cookie', [
+            serializeCookie('email', foundUser.email, {
+              httpOnly: true,
+              secure: process.env.NODE_ENV !== 'development',
+              maxAge: 60 * 60 * 60,
+              sameSite: 'strict',
+              path: '/',
+            }),
+            serializeCookie('username', foundUser.name, {
+              httpOnly: true,
+              secure: process.env.NODE_ENV !== 'development',
+              maxAge: 60 * 60 * 60,
+              sameSite: 'strict',
+              path: '/',
+            }),
+          ]);
+          res.status(200);
+          return res.json({ name: foundUser.name, authToken: jwt });
+        } else {
           res.status(401);
           return res.json({
             message: 'Algo ha ido mal! Revisa tu usuario y contraseña...',
           });
         }
-      );
+      });
       return true;
     } catch (error) {
       return handleError(error, res);
@@ -96,7 +96,7 @@ export async function login(req, res) {
   }
 }
 
-export async function updateUser(req, res) {
+async function updateUser(req, res) {
   try {
     const { email } = req.body;
     const dataToUpdate = req.body;
@@ -106,14 +106,14 @@ export async function updateUser(req, res) {
       new: true,
     });
     res.setHeader('Set-Cookie', [
-      cookie.serialize('email', updatedUser.email, {
+      serializeCookie('email', updatedUser.email, {
         httpOnly: true,
         secure: process.env.NODE_ENV !== 'development',
         maxAge: 60 * 60 * 60,
         sameSite: 'strict',
         path: '/',
       }),
-      cookie.serialize('username', updatedUser.name, {
+      serializeCookie('username', updatedUser.name, {
         httpOnly: true,
         secure: process.env.NODE_ENV !== 'development',
         maxAge: 60 * 60 * 60,
@@ -128,16 +128,16 @@ export async function updateUser(req, res) {
   }
 }
 
-export function logout(req, res) {
+function logout(req, res) {
   res.setHeader('Set-Cookie', [
-    cookie.serialize('email', '', {
+    serializeCookie('email', '', {
       httpOnly: true,
       secure: process.env.NODE_ENV !== 'development',
       expires: new Date(0),
       sameSite: 'strict',
       path: '/',
     }),
-    cookie.serialize('username', '', {
+    serializeCookie('username', '', {
       httpOnly: true,
       secure: process.env.NODE_ENV !== 'development',
       expires: new Date(0),
@@ -148,3 +148,5 @@ export function logout(req, res) {
   res.statusCode = 200;
   res.json({ success: true });
 }
+
+export { createNewUser, login, updateUser, logout };

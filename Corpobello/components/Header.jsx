@@ -1,114 +1,101 @@
-/* eslint-disable jsx-a11y/label-has-associated-control */
 import { useRouter } from 'next/router';
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { PropTypes } from 'prop-types';
 import Link from 'next/link';
 import Image from 'next/image';
 import bigLogoCb from '../public/static/images/bigLogoCb.svg';
 
+const LINKS = [
+  ['/', 'INICIO', 'home'],
+  ['/services', 'SERVICIOS', 'services'],
+  ['/reserves', 'RESERVA', 'reserves'],
+  ['/events', 'EVENTOS', 'events'],
+  ['/contact', 'CONTACTO', 'contact'],
+];
+
 export default function Header({ username }) {
-  let { pathname } = useRouter();
-  pathname = pathname.substring(1);
-  const [allValues, setAllValues] = useState({});
-  const [homeOrNot, setHomeOrNot] = useState('bigHeader');
-  const [homeOrNotMobile, setHomeOrNotMobile] = useState('mobile-menu');
-  useEffect(() => {
-    if (pathname.length === 0) {
-      setAllValues({ home: 'actualPage anchor' });
-      setHomeOrNot('bigHeader');
-      setHomeOrNotMobile('mobile-menu');
-    } else if (pathname === 'login' || pathname === 'signup' || pathname === 'profile') {
-      setAllValues({ login: 'actualPage anchor' });
-      setHomeOrNot('bigHeader');
-      setHomeOrNotMobile('mobile-menu');
-    } else {
-      setAllValues({ [pathname]: 'actualPage anchor' });
-      setHomeOrNot('bigHeaderPink');
-      setHomeOrNotMobile('mobile-menuPink');
-    }
-  }, [pathname]);
-  let userButtonMobile;
-  let userButton;
-  if (username && username === 'undefined') {
-    userButtonMobile = (
-      <Link href="/login">
-        <div className="mobile-menu__item">
-          <a href="replace" className={allValues.login ? allValues.login : 'notActual anchor'}>INICIAR SESIÓN</a>
-        </div>
-      </Link>
-    );
-    userButton = (
-      <Link href="/login">
-        <a href="replace" className={`anchor ${allValues.login}`}>INICIAR SESIÓN</a>
-      </Link>
-    );
-  } else {
-    userButtonMobile = (
-      <Link href="/profile">
-        <div className="mobile-menu__item">
-          <a href="replace" className={allValues.login ? allValues.login : 'notActual anchor'}>{username?.toUpperCase()}</a>
-        </div>
-      </Link>
-    );
-    userButton = (
-      <Link href="/profile">
-        <a href="replace" className={`anchor ${allValues.login}`}>{username?.toUpperCase()}</a>
-      </Link>
-    );
-  }
+  const { pathname } = useRouter();
+  const [menuOpen, setMenuOpen] = useState(false);
+  // Variant is derived during render (same on server and client):
+  // the old useEffect version painted the home variant first on every
+  // page and swapped it after hydration.
+  const pink = !['/', '/login', '/signup', '/profile'].includes(pathname);
+  const loggedIn = username && username !== 'undefined';
+  const userHref = loggedIn ? '/profile' : '/login';
+  const userLabel = loggedIn ? username.toUpperCase() : 'INICIAR SESIÓN';
+  const isActive = (href) => pathname === href;
+  const linkClass = (href) => (isActive(href) ? 'actualPage anchor' : 'anchor');
+  const mobileLinkClass = (href) => (isActive(href) ? 'actualPage anchor' : 'notActual anchor');
+
   return (
     <header>
-      <nav className={homeOrNot}>
-        <Image src={bigLogoCb} className="logo" alt="Logo" />
-        <Link href="/">
-          <a href="replace" className={`anchor ${allValues.home}`}>INICIO</a>
+      <nav className={pink ? 'bigHeaderPink' : 'bigHeader'} aria-label="Principal">
+        <Link href="/" aria-label="Corpobello - Inicio">
+          <Image src={bigLogoCb} className="logo" alt="Corpobello" priority />
         </Link>
-        <Link href="/services">
-          <a href="replace" className={`anchor ${allValues.services}`}>SERVICIOS</a>
+        {LINKS.map(([href, label]) => (
+          <Link
+            key={href}
+            href={href}
+            className={linkClass(href)}
+            aria-current={isActive(href) ? 'page' : undefined}
+          >
+            {label}
+          </Link>
+        ))}
+        <Link href={userHref} className={linkClass(userHref)}>
+          {userLabel}
         </Link>
-        <Link href="/reserves">
-          <a href="replace" className={`anchor ${allValues.reserves}`}>RESERVA</a>
-        </Link>
-        <Link href="/events">
-          <a href="replace" className={`anchor ${allValues.events}`}>EVENTOS</a>
-        </Link>
-        <Link href="/contact">
-          <a href="replace" className={`anchor ${allValues.contact}`}>CONTACTO</a>
-        </Link>
-        {userButton}
       </nav>
-      <nav className={homeOrNotMobile}>
-        <Image src={bigLogoCb} className="logo" height={65} width={700} alt="Logo" />
-        <input type="checkbox" id="checkbox" className="mobile-menu__checkbox" />
-        <label htmlFor="checkbox" className="mobile-menu__btn"><div className="mobile-menu__icon" /></label>
+      <nav className={pink ? 'mobile-menuPink' : 'mobile-menu'} aria-label="Principal móvil">
+        <Link href="/" aria-label="Corpobello - Inicio">
+          <Image
+            src={bigLogoCb}
+            className="logo"
+            height={36}
+            width={400}
+            alt="Corpobello"
+            priority
+          />
+        </Link>
+        <input
+          type="checkbox"
+          id="checkbox"
+          key={pathname}
+          className="mobile-menu__checkbox"
+          checked={menuOpen}
+          onChange={(e) => setMenuOpen(e.target.checked)}
+          aria-label="Abrir menú"
+        />
+        <label
+          htmlFor="checkbox"
+          className="mobile-menu__btn"
+          aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+        >
+          <div className="mobile-menu__icon" />
+        </label>
         <div className="mobile-menu__container">
           <div className="mobile-menu__list">
-            <Link href="/">
-              <div className="mobile-menu__item">
-                <a href="replace" className={allValues.home ? allValues.home : 'notActual anchor'}>INICIO</a>
+            {LINKS.map(([href, label]) => (
+              <div className="mobile-menu__item" key={href}>
+                <Link
+                  href={href}
+                  className={mobileLinkClass(href)}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {label}
+                </Link>
               </div>
-            </Link>
-            <Link href="/services">
-              <div className="mobile-menu__item">
-                <a href="replace" className={allValues.services ? allValues.services : 'notActual anchor'}>SERVICIOS</a>
-              </div>
-            </Link>
-            <Link href="/reserves">
-              <div className="mobile-menu__item">
-                <a href="replace" className={allValues.reserves ? allValues.reserves : 'notActual anchor'}>RESERVA</a>
-              </div>
-            </Link>
-            <Link href="/events">
-              <div className="mobile-menu__item">
-                <a href="replace" className={allValues.events ? allValues.events : 'notActual anchor'}>EVENTOS</a>
-              </div>
-            </Link>
-            <Link href="/contact">
-              <div className="mobile-menu__item">
-                <a href="replace" className={allValues.contact ? allValues.contact : 'notActual anchor'}>CONTACTO</a>
-              </div>
-            </Link>
-            {userButtonMobile}
+            ))}
+            <div className="mobile-menu__item">
+              <Link
+                href={userHref}
+                className={mobileLinkClass(userHref)}
+                onClick={() => setMenuOpen(false)}
+              >
+                {userLabel}
+              </Link>
+            </div>
           </div>
         </div>
       </nav>

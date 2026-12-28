@@ -17,7 +17,8 @@ const user = new Schema({
   },
   image: {
     type: String,
-    default: 'https://media.istockphoto.com/vectors/continuous-linear-drawing-of-female-face-line-art-vector-id1317825285?k=20&m=1317825285&s=612x612&w=0&h=1iVYGUaFRZJbGpLAOpebpjmkBWePovqy-f-J-RkFvbQ=',
+    default:
+      'https://media.istockphoto.com/vectors/continuous-linear-drawing-of-female-face-line-art-vector-id1317825285?k=20&m=1317825285&s=612x612&w=0&h=1iVYGUaFRZJbGpLAOpebpjmkBWePovqy-f-J-RkFvbQ=',
   },
   description: {
     type: String,

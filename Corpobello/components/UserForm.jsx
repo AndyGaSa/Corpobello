@@ -1,6 +1,6 @@
 /* eslint-disable no-underscore-dangle */
 import { PropTypes } from 'prop-types';
-import Modal from '@material-ui/core/Modal';
+import { Modal } from '@mui/material';
 import React, { useState, useEffect } from 'react';
 import Notiflix from 'notiflix';
 import { useRouter } from 'next/router';
@@ -17,9 +17,10 @@ import {
   FormControl,
   FormLabel,
   Button,
-  Avatar, IconButton,
-} from '@material-ui/core';
-import EditIcon from '@material-ui/icons/Edit';
+  Avatar,
+  IconButton,
+} from '@mui/material';
+import EditIcon from '@mui/icons-material/Edit';
 import styles from '../styles/UserForm.module.css';
 import stylesHome from '../styles/Home.module.css';
 import stylesEvents from '../styles/Events.module.css';
@@ -50,7 +51,8 @@ export default function UserForm({ user, reserves }) {
       setImg(URL.createObjectURL(event.target.files[0]));
     }
   }
-  const descriptionPlaceholder = user && user?.description?.length > 0 ? user?.description : 'Comentanos aqui lo que necesites!';
+  const descriptionPlaceholder =
+    user && user?.description?.length > 0 ? user?.description : 'Comentanos aqui lo que necesites!';
   const RadioHandleChange = (event) => {
     setRadioValue(event.target.value);
     if (event.target.value.length < 1) {
@@ -97,7 +99,9 @@ export default function UserForm({ user, reserves }) {
   }
   async function deleteReserve(reserveId) {
     try {
-      await axios.delete('http://localhost:3000/api/reserveHandler', { data: { reserveId } });
+      await axios.delete('/api/reserveHandler', {
+        data: { reserveId },
+      });
       Notiflix.Report.success('Guardado!', 'Se ha borrado la reserva con exito!', 'Genial!');
       router.reload(window.location.pathname);
     } catch (error) {
@@ -106,7 +110,7 @@ export default function UserForm({ user, reserves }) {
   }
   async function logout() {
     try {
-      await axios.get('http://localhost:3000/api/logout');
+      await axios.get('/api/logout');
       router.push('/');
     } catch (error) {
       Notiflix.Report.failure('Error!', { error }, 'Ok');
@@ -115,9 +119,13 @@ export default function UserForm({ user, reserves }) {
   useEffect(() => {
     (async function signupAndLogin() {
       try {
-        if (errorTitle === false && mailErrorTitle === false
-         && validateEmail(mailTitle) === true && sendClick > 1) {
-          await axios.put('http://localhost:3000/api/userHandler', {
+        if (
+          errorTitle === false &&
+          mailErrorTitle === false &&
+          validateEmail(mailTitle) === true &&
+          sendClick > 1
+        ) {
+          await axios.put('/api/userHandler', {
             name: userTitle,
             email: mailTitle.toLowerCase(),
             gender: RadioValue,
@@ -129,7 +137,7 @@ export default function UserForm({ user, reserves }) {
       } catch (error) {
         Notiflix.Report.failure('Error!', { error }, 'Ok');
       }
-    }());
+    })();
   }, [sendClick]);
   return (
     <>
@@ -138,7 +146,13 @@ export default function UserForm({ user, reserves }) {
           <Avatar alt="User Profile Pic" src={profileImg} className={styles.UserAvatarImg} />
           <div />
           <label htmlFor="icon-button-file" className={styles.editIconDiv}>
-            <input accept="image/*" className={styles.inputUpload} onChange={onImageChange} id="icon-button-file" type="file" />
+            <input
+              accept="image/*"
+              className={styles.inputUpload}
+              onChange={onImageChange}
+              id="icon-button-file"
+              type="file"
+            />
             <IconButton aria-label="upload picture" className={styles.iconButton} component="span">
               <EditIcon style={{ color: 'white' }} />
             </IconButton>
@@ -185,11 +199,34 @@ export default function UserForm({ user, reserves }) {
           />
         </div>
         <FormControl component="fieldset" error={RadioError}>
-          <FormLabel id={styles.RadioFormLabel} component="legend">Genero</FormLabel>
-          <RadioGroup aria-label="gender" id={styles.radioButtons} name="gender1" value={RadioValue} onChange={RadioHandleChange}>
-            <FormControlLabel className={styles.radioValues} value="female" control={<Radio />} label="Mujer" />
-            <FormControlLabel className={styles.radioValues} value="male" control={<Radio />} label="Hombre" />
-            <FormControlLabel className={styles.radioValues} value="unknown" control={<Radio />} label="Prefiero no decirlo" />
+          <FormLabel id={styles.RadioFormLabel} component="legend">
+            Genero
+          </FormLabel>
+          <RadioGroup
+            aria-label="gender"
+            id={styles.radioButtons}
+            name="gender1"
+            value={RadioValue}
+            onChange={RadioHandleChange}
+          >
+            <FormControlLabel
+              className={styles.radioValues}
+              value="female"
+              control={<Radio />}
+              label="Mujer"
+            />
+            <FormControlLabel
+              className={styles.radioValues}
+              value="male"
+              control={<Radio />}
+              label="Hombre"
+            />
+            <FormControlLabel
+              className={styles.radioValues}
+              value="unknown"
+              control={<Radio />}
+              label="Prefiero no decirlo"
+            />
             <FormHelperText>{RadioErrorText}</FormHelperText>
           </RadioGroup>
         </FormControl>
@@ -204,13 +241,28 @@ export default function UserForm({ user, reserves }) {
             />
           </div>
         </div>
-        <Button className={styles.formButton} variant="contained" onClick={() => checkValidation()} data-testid="saveButton">
+        <Button
+          className={styles.formButton}
+          variant="contained"
+          onClick={() => checkValidation()}
+          data-testid="saveButton"
+        >
           GUARDAR CAMBIOS
         </Button>
-        <Button className={styles.logoutButton} variant="contained" onClick={() => logout()} data-testid="saveButton">
+        <Button
+          className={styles.logoutButton}
+          variant="contained"
+          onClick={() => logout()}
+          data-testid="saveButton"
+        >
           CERRAR SESIÓN
         </Button>
-        <Button className={styles.formButton} variant="contained" onClick={() => handleOpen()} data-testid="saveButton">
+        <Button
+          className={styles.formButton}
+          variant="contained"
+          onClick={() => handleOpen()}
+          data-testid="saveButton"
+        >
           MODIFICAR RESERVAS
         </Button>
         <Modal
@@ -224,33 +276,13 @@ export default function UserForm({ user, reserves }) {
               {reserves?.map((reserve) => (
                 <li key={reserve._id} className={stylesEvents.serviceCardTwo}>
                   <div>
-                    <h3>
-                      Usuario:
-                      {' '}
-                      {reserve.name}
-                    </h3>
-                    <h2>
-                      Tel:
-                      {' '}
-                      {reserve.tel}
-                    </h2>
-                    <h4>
-                      Dia:
-                      {' '}
-                      {reserve.date.day}
-                    </h4>
-                    <h4>
-                      Hora:
-                      {' '}
-                      {reserve.date.hour}
-                    </h4>
-                    <p>
-                      Personal :
-                      {' '}
-                      {reserve.personal}
-                    </p>
-                    <Link href="/admin">
-                      <a href="replace" onClick={() => deleteReserve(reserve._id)}> ELIMINAR RESERVA</a>
+                    <h3>Usuario: {reserve.name}</h3>
+                    <h2>Tel: {reserve.tel}</h2>
+                    <h4>Dia: {reserve.date.day}</h4>
+                    <h4>Hora: {reserve.date.hour}</h4>
+                    <p>Personal : {reserve.personal}</p>
+                    <Link href="/admin" onClick={() => deleteReserve(reserve._id)}>
+                      ELIMINAR RESERVA
                     </Link>
                   </div>
                 </li>
@@ -260,7 +292,6 @@ export default function UserForm({ user, reserves }) {
         </Modal>
       </form>
     </>
-
   );
 }
 

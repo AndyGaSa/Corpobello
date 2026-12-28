@@ -1,7 +1,5 @@
 import connectDB from '../../config/mongoose.config';
-import {
-  logout,
-} from '../../lib/controllers/userController';
+import { logout } from '../../lib/controllers/userController';
 
 const logoutHandler = (req, res) => {
   if (req.method === 'GET') {

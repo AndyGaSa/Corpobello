@@ -1,146 +1,88 @@
-import User from '../models/userModel';
-import {
-  createNewUser, login, updateUser,
-} from '../lib/controllers/userController';
-import handleError from '../utils/handleError';
+import { describe, test, expect, mock } from 'bun:test';
 
-jest.mock('../../utils/handleError');
-jest.mock('../../models/userModel');
+const User = {
+  create: mock(async () => ({})),
+  findOne: mock(async () => null),
+  findByIdAndUpdate: mock(async () => ({ email: 'a@b.c', name: 'Andy' })),
+};
+mock.module('../models/userModel', () => ({ default: User }));
+mock.module('bcrypt', () => ({
+  default: {
+    hash: mock((password, rounds, callback) => callback(null, 'hashed')),
+    compare: mock((password, hash, callback) => callback(null, true)),
+  },
+}));
+
+const { createNewUser, login, updateUser } = await import('../lib/controllers/userController');
+
+const makeRes = () => ({
+  send: mock(() => {}),
+  status: mock(() => {}),
+  json: mock(() => {}),
+  setHeader: mock(() => {}),
+});
 
 describe('Given a createNewUser function', () => {
-  describe('When is invoked', () => {
-    describe('And foundUser contains a user', () => {
-      describe('And resolves', () => {
-        test('Then res.send should have been called', async () => {
-          const res = {
-            send: jest.fn(),
-            status: jest.fn(),
-          };
-          const req = {
-            body: { email: 'asda' },
-          };
-          User.findOne.mockResolvedValue(null);
+  test('When the user does not exist, Then res.send should have been called', async () => {
+    const res = makeRes();
+    User.findOne.mockResolvedValue(null);
+    User.create.mockResolvedValue({});
+    await createNewUser({ body: { email: 'asda', password: 'secret' } }, res);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(res.send).toHaveBeenCalled();
+  });
 
-          await createNewUser(req, res);
-          expect(res.send).toHaveBeenCalled();
-        });
-      });
-    });
-    describe('And foundUser is true', () => {
-      test('Then newUser value should say that yet exists a user with this mail ', async () => {
-        const res = {
-          send: jest.fn(),
-          status: jest.fn(),
-        };
-        const req = {
-          body: { email: 'asda' },
-        };
-        const newUser = 'Ya existe un usuario con ese email';
-        User.findOne.mockResolvedValue(true);
-        User.create.mockResolvedValue({});
+  test('When the user already exists, Then it says so', async () => {
+    const res = makeRes();
+    User.findOne.mockResolvedValue(true);
+    await createNewUser({ body: { email: 'asda' } }, res);
+    expect(res.status).toHaveBeenCalledWith(409);
+    expect(res.send).toHaveBeenCalledWith('Ya existe un usuario con ese email');
+  });
 
-        await createNewUser(req, res);
-
-        expect(newUser).toBe('Ya existe un usuario con ese email');
-      });
-      describe('And rejected', () => {
-        test('Then handleError should have been called', async () => {
-          const res = {
-            send: jest.fn(),
-            status: jest.fn(),
-          };
-          const req = {
-            body: { email: 'asda' },
-          };
-
-          User.findOne.mockRejectedValue(null);
-          User.create.mockRejectedValue({});
-
-          await createNewUser(req, res);
-
-          expect(handleError).toHaveBeenCalled();
-        });
-      });
-    });
+  test('When it rejects, Then handleError sends the error', async () => {
+    const res = makeRes();
+    User.findOne.mockRejectedValue(new Error('boom'));
+    await createNewUser({ body: { email: 'asda' } }, res);
+    expect(res.status).toHaveBeenCalledWith(500);
   });
 });
 
 describe('Given a login function', () => {
-  describe('When is invoked', () => {
-    describe('And resolves', () => {
-      test('Then res.send should have been called', async () => {
-        const res = {
-          send: jest.fn(),
-          status: jest.fn(),
-        };
-        const req = {
-          body: { userId: '' },
-        };
-
-        User.findById.mockResolvedValue({});
-
-        await login(req, res);
-        res.send();
-        expect(res.send).toHaveBeenCalled();
-      });
+  test('When it resolves, Then res.json should have been called', async () => {
+    const res = makeRes();
+    User.findOne.mockResolvedValue({
+      name: 'Andy',
+      email: 'a@b.c',
+      image: '',
+      description: '',
+      gender: '',
     });
-    describe('And rejectes', () => {
-      test('Then handleError should have been called', async () => {
-        const res = {
-          send: jest.fn(),
-          status: jest.fn(),
-        };
-        const req = {
-          body: { userId: '' },
-        };
+    await login({ body: { email: 'a@b.c' } }, res);
+    expect(res.json).toHaveBeenCalled();
+  });
 
-        User.findById.mockRejectedValue({});
-
-        await login(req, res);
-
-        expect(handleError).toHaveBeenCalled();
-      });
-    });
+  test('When it rejects, Then handleError sends the error', async () => {
+    const res = makeRes();
+    User.findOne.mockRejectedValue(new Error('boom'));
+    await login({ body: { email: 'a@b.c' } }, res);
+    expect(res.status).toHaveBeenCalledWith(500);
   });
 });
 
-describe('Given a updateUser function', () => {
-  describe('When is invoked', () => {
-    describe('And resolves', () => {
-      test('Then res.send should have been called', async () => {
-        const res = {
-          send: jest.fn(),
-          status: jest.fn(),
-        };
-        const req = {
-          query: { userId: '' },
-          body: {},
-        };
+describe('Given an updateUser function', () => {
+  test('When it resolves, Then res.send should have been called', async () => {
+    const res = makeRes();
+    User.findOne.mockResolvedValue({ _id: '1' });
+    User.findByIdAndUpdate.mockResolvedValue({ email: 'a@b.c', name: 'Andy' });
+    await updateUser({ query: { userId: '' }, body: { email: 'a@b.c' } }, res);
+    expect(res.send).toHaveBeenCalled();
+  });
 
-        User.findByIdAndUpdate.mockReturnValue({});
-
-        await updateUser(req, res);
-
-        expect(res.send).toHaveBeenCalled();
-      });
-    });
-    describe('And rejectes', () => {
-      test('Then handleError should have been called', async () => {
-        const res = {
-          send: jest.fn(),
-          status: jest.fn(),
-        };
-        const req = {
-          query: { userId: '' },
-          body: {},
-        };
-
-        User.findByIdAndUpdate.mockRejectedValue({});
-
-        await updateUser(req, res);
-
-        expect(handleError).toHaveBeenCalled();
-      });
-    });
+  test('When it rejects, Then handleError sends the error', async () => {
+    const res = makeRes();
+    User.findOne.mockRejectedValue(new Error('boom'));
+    await updateUser({ query: { userId: '' }, body: { email: 'a@b.c' } }, res);
+    expect(res.status).toHaveBeenCalledWith(500);
   });
 });

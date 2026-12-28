@@ -1,125 +1,61 @@
-import Event from '../models/eventsModel';
-import handleError from '../utils/handleError';
-import { createEvent, getEvent, deleteEvent } from '../lib/controllers/eventsController';
+import { describe, test, expect, mock } from 'bun:test';
 
-jest.mock('mongoose', () => ({
-  ...jest.requireActual('mongoose'),
-  connect: jest.fn().mockResolvedValue(),
-}));
-jest.mock('../models/eventsModel');
-jest.mock('../utils/handleError');
+const Event = {
+  create: mock(async () => ({})),
+  find: mock(async () => ({})),
+  findByIdAndDelete: mock(async () => ({})),
+};
+mock.module('../models/eventsModel', () => ({ default: Event }));
+
+const { createEvent, getEvent, deleteEvent } = await import('../lib/controllers/eventsController');
+
+const makeRes = () => ({ send: mock(() => {}), status: mock(() => {}) });
 
 describe('Given a createEvent function', () => {
-  describe('When is invoked', () => {
-    describe('And resolves', () => {
-      test('Then res.send should have been called', async () => {
-        const req = {
-          body: {},
-        };
-        const res = {
-          send: jest.fn(),
-          status: jest.fn(),
-        };
+  test('When it resolves, Then res.send should have been called', async () => {
+    const res = makeRes();
+    Event.create.mockResolvedValue({});
+    await createEvent({ body: {} }, res);
+    expect(res.send).toHaveBeenCalled();
+  });
 
-        Event.create.mockResolvedValue({});
-        await createEvent(req, res);
-
-        expect(res.send).toHaveBeenCalled();
-      });
-    });
-    describe('And rejectes', () => {
-      test('Then res.send should have been called', async () => {
-        const req = {
-          body: {},
-        };
-        const res = {
-          send: jest.fn(),
-          status: jest.fn(),
-        };
-
-        Event.create.mockRejectedValue({});
-        await createEvent(req, res);
-
-        expect(handleError).toHaveBeenCalled();
-      });
-    });
+  test('When it rejects, Then handleError sends the error', async () => {
+    const res = makeRes();
+    Event.create.mockRejectedValue(new Error('boom'));
+    await createEvent({ body: {} }, res);
+    expect(res.send).toHaveBeenCalled();
+    expect(res.status).toHaveBeenCalledWith(500);
   });
 });
 
 describe('Given a getEvent function', () => {
-  describe('When is invoked', () => {
-    describe('And resolves', () => {
-      test('Then res.send should have been called', async () => {
-        const req = {
-          body: { userId: '612cf9b35e57cf0e5d389876' },
-        };
-        const res = {
-          send: jest.fn(),
-          status: jest.fn(),
-        };
+  test('When it resolves, Then res.send should have been called', async () => {
+    const res = makeRes();
+    Event.find.mockResolvedValue({});
+    await getEvent({ body: { userId: '612cf9b35e57cf0e5d389876' } }, res);
+    expect(res.send).toHaveBeenCalled();
+  });
 
-        const foundEvent = Event.find.mockResolvedValue({});
-        res.send(foundEvent);
-        await getEvent(req, res);
-
-        expect(res.send).toHaveBeenCalled();
-      });
-    });
-    describe('And rejectes', () => {
-      test('Then handleError should have been called', async () => {
-        const req = {
-          body: {},
-          query: {},
-        };
-        const res = {
-          send: jest.fn(),
-          status: jest.fn(),
-        };
-
-        Event.findById.mockRejectedValue({});
-        await getEvent(req, res);
-
-        expect(handleError).toHaveBeenCalled();
-      });
-    });
+  test('When it rejects, Then handleError sends the error', async () => {
+    const res = makeRes();
+    Event.find.mockRejectedValue(new Error('boom'));
+    await getEvent({ body: {}, query: {} }, res);
+    expect(res.status).toHaveBeenCalledWith(500);
   });
 });
 
 describe('Given a deleteEvent function', () => {
-  describe('When is invoked', () => {
-    describe('And resolves', () => {
-      test('Then res.send should have been called', async () => {
-        const req = {
-          body: {},
-          query: {},
-        };
-        const res = {
-          send: jest.fn(),
-          status: jest.fn(),
-        };
+  test('When it resolves, Then res.send should have been called', async () => {
+    const res = makeRes();
+    Event.findByIdAndDelete.mockResolvedValue({});
+    await deleteEvent({ body: {}, query: {} }, res);
+    expect(res.send).toHaveBeenCalled();
+  });
 
-        Event.findByIdAndDelete.mockResolvedValue({});
-        await deleteEvent(req, res);
-
-        expect(res.send).toHaveBeenCalled();
-      });
-    });
-    describe('And rejectes', () => {
-      test('Then handleError should have been called', async () => {
-        const req = {
-          body: {},
-          query: {},
-        };
-        const res = {
-          send: jest.fn(),
-          status: jest.fn(),
-        };
-
-        Event.findByIdAndDelete.mockRejectedValue({});
-        await deleteEvent(req, res);
-
-        expect(handleError).toHaveBeenCalled();
-      });
-    });
+  test('When it rejects, Then handleError sends the error', async () => {
+    const res = makeRes();
+    Event.findByIdAndDelete.mockRejectedValue(new Error('boom'));
+    await deleteEvent({ body: {}, query: {} }, res);
+    expect(res.status).toHaveBeenCalledWith(500);
   });
 });

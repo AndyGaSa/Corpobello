@@ -1,144 +1,143 @@
-.reservesModal{
-    position: 'absolute';
-    width: 90%;
-    height: 90%;
-    margin: 2.5% 5%;
-    padding: 2%;
-    background-color: rgba(225, 143, 157, 0.955);
-    border-radius: 10px;
-    border: '2px solid #000';
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.reservesModal {
+  position: 'absolute';
+  width: 90%;
+  height: 90%;
+  margin: 2.5% 5%;
+  padding: 2%;
+  background-color: rgba(225, 143, 157, 0.955);
+  border-radius: 10px;
+  border: '2px solid #000';
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
-.formInputs{
-    background-color: transparent;
-    border-radius: 10px;
-    border-color: white;
+.formInputs {
+  background-color: transparent;
+  border-radius: 10px;
+  border-color: white;
 }
-.formInputs > label{
-    font-family: 'Montserrat','Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    color: white;
+.formInputs > label {
+  font-family: 'Montserrat', 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  color: white;
 }
-.UserForm{
-    height: 80%;
-    width: 100%;
-    border-radius: 10px;
-    background-color: #362f30c9;
-    padding: 6vw;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-
+.UserForm {
+  height: 80%;
+  width: 100%;
+  border-radius: 10px;
+  background-color: #362f30c9;
+  padding: 6vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
-.UserForm__UserMail{
-    display: flex;
-    justify-content: space-between;
+.UserForm__UserMail {
+  display: flex;
+  justify-content: space-between;
 }
-.UserForm__UserMail > div{
-    width:48%;
+.UserForm__UserMail > div {
+  width: 48%;
 }
-#RadioFormLabel{
-    padding-top: 5vh !important;
-    color: white;
-    font-size: 25px;
+#RadioFormLabel {
+  padding-top: 5vh !important;
+  color: white;
+  font-size: 25px;
 }
-.radioValues{
-color: white;
+.radioValues {
+  color: white;
 }
-.BioForm{
-    display: flex;
-    flex-direction: column;
-    color: rgba(0, 0, 0, 0.54);
-    padding-top: 10px;
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 2;
-    letter-spacing: 0.00938em;
+.BioForm {
+  display: flex;
+  flex-direction: column;
+  color: rgba(0, 0, 0, 0.54);
+  padding-top: 10px;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 2;
+  letter-spacing: 0.00938em;
 }
-.BioForm > span{
-    color: white;
-    font-size: 25px;
-    padding-bottom: 20px;
-}
-
-.TextArea{
-    width: 100%;
-    max-height: 20%;
-    margin-bottom: 30px;
-    padding-left: 8px;
-}
-.formButton{
-    background-color: #f5b3b8 !important;
-}
-.logoutButton{
-    margin: 20px 0px!important;
-    background-color: lightgray !important;
+.BioForm > span {
+  color: white;
+  font-size: 25px;
+  padding-bottom: 20px;
 }
 
-.UserAvatarDiv{
-    position: relative;
-    bottom: -62px;
+.TextArea {
+  width: 100%;
+  max-height: 20%;
+  margin-bottom: 30px;
+  padding-left: 8px;
 }
-.UserAvatarImg:first-child{
-    width: 400px;
-    height: 400px;
-    border: 5px solid white;
+.formButton {
+  background-color: #f5b3b8 !important;
 }
-.UserAvatarImg{
-    position: relative;
+.logoutButton {
+  margin: 20px 0px !important;
+  background-color: lightgray !important;
 }
-.inputUpload{
-    display: none;
+
+.UserAvatarDiv {
+  position: relative;
+  bottom: -62px;
 }
-.editIconDiv{
-    position: absolute;
-    padding: 20px;
-    top: 28%;
-    left: 63%;
-    border-radius: 100%;
-    background-color: #f5b3b8;
+.UserAvatarImg:first-child {
+  width: 400px;
+  height: 400px;
+  border: 5px solid white;
+}
+.UserAvatarImg {
+  position: relative;
+}
+.inputUpload {
+  display: none;
+}
+.editIconDiv {
+  position: absolute;
+  padding: 20px;
+  top: 28%;
+  left: 63%;
+  border-radius: 100%;
+  background-color: #f5b3b8;
 }
 @media (max-width: 1050px) {
-    .UserAvatarImg:first-child{
-        width: 300px;
-        height: 300px;
-        border: 5px solid white;
-    }
-.editIconDiv{
+  .UserAvatarImg:first-child {
+    width: 300px;
+    height: 300px;
+    border: 5px solid white;
+  }
+  .editIconDiv {
     top: 16%;
     left: 58%;
-}
+  }
 }
 @media (max-width: 450px) {
-    .UserAvatarImg:first-child{
-        width: 200px;
-        height: 200px;
-        border: 5px solid white;
-    }
-.editIconDiv{
+  .UserAvatarImg:first-child {
+    width: 200px;
+    height: 200px;
+    border: 5px solid white;
+  }
+  .editIconDiv {
     top: 8%;
     left: 62%;
     padding: 10px;
+  }
 }
-}
-.PortraitImg{
-    height: 100%;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    position: relative;
-    align-items: center;
+.PortraitImg {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  align-items: center;
 }
 @media (max-width: 1050px) {
-    .PortraitImg{
-        margin-top: 20px;
-        margin-bottom: 2vh;
-    }
+  .PortraitImg {
+    margin-top: 20px;
+    margin-bottom: 2vh;
+  }
 }
 @media (max-width: 400px) {
-    .PortraitImg{
-        margin-top: 50px;
-        margin-bottom: 5vh;
-    }
+  .PortraitImg {
+    margin-top: 50px;
+    margin-bottom: 5vh;
+  }
 }
